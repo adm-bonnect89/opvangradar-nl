@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143d39">
+  <meta name="description" content="OpvangRadar NL — Onafhankelijk nieuwsplatform voor Nederlandse kinderopvangorganisaties (BSO, KDV en gastouders). Op de hoogte. Goed voorbereid.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+  <title>OpvangRadar NL — Op de hoogte. Goed voorbereid.</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#maincontent">Ga naar hoofdinhoud</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true" focusable="false">
+            <circle cx="18" cy="18" r="13"></circle>
+            <circle cx="18" cy="18" r="8"></circle>
+            <path d="M18 18 28 8M18 18v-4" stroke-linecap="round"></path>
+            <circle cx="18" cy="18" r="2" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong class="brand-name">OpvangRadar NL</strong>
+          <small class="brand-slogan">Op de hoogte. Goed voorbereid.</small>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pilot-badge">PILOT · BSO AlShams</span>
+        <button
+          id="theme-toggle"
+          type="button"
+          class="theme-toggle"
+          aria-label="Schakel over naar donker thema"
+          aria-pressed="false"
+        >Donker thema</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Hoofdnavigatie">
+    <div class="wrap">
+      <div class="nav-list" id="primary-nav"></div>
+    </div>
+  </nav>
+
+  <div class="wrap page-shell">
+    <div class="page-grid">
+      <main id="maincontent" class="main-column" tabindex="-1">
+        <section class="hero" aria-labelledby="page-heading">
+          <p class="eyebrow">Nederlandse kinderopvang · Pilot BSO AlShams</p>
+          <h1 id="page-heading">Goed voorbereid op verandering.</h1>
+          <p id="page-intro" class="hero-intro">Overheidsnieuws, wetgeving en praktische actiepunten. Alles wat je als kinderopvangorganisatie moet weten, overzichtelijk op één plek.</p>
+        </section>
+
+        <div id="app-status-banner" class="banner-region"></div>
+        <section id="metrics-bar" class="metrics" aria-label="Kerncijfers"></section>
+        <div id="view-root" class="view-root"></div>
+      </main>
+
+      <aside id="context-sidebar" class="sidebar" aria-label="Overzicht en context"></aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-meta">
+        OpvangRadar NL · Een onafhankelijk initiatief van MoTech Solutions · Pilot BSO AlShams ·
+        <a href="./fallback/index.html">Pilot v0.1 terugvalversie</a>
+      </p>
+      <p class="footer-disclaimer">
+        Geen overheidswebsite en geen juridisch advies. Voer geen persoonsgegevens van kinderen, ouders of medewerkers in. Opgeslagen berichten, actiepunten en voorkeuren blijven uitsluitend lokaal in deze browser.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app/main.js"></script>
+</body>
+</html>

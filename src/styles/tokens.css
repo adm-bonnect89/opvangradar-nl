@@ -1,0 +1,137 @@
+/* OpvangRadar NL — Design Tokens (Light & Dark themes, WCAG AA contrast) */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces & ink */
+  --bg-page: #f4f7f4;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #eff5f1;
+  --bg-header: #143d39;
+  --bg-header-accent: #d3e9d8;
+  --ink-primary: #16332c;
+  --ink-secondary: #39524a;
+  --ink-muted: #4b625a;
+  --ink-on-header: #ffffff;
+  --ink-on-header-muted: #c8e0d7;
+  --ink-on-accent: #ffffff;
+
+  /* Brand & interactive */
+  --accent: #146a59;
+  --accent-hover: #0f5648;
+  --accent-soft: #e0f0e8;
+  --accent-border: #9bc4b2;
+  --border-subtle: #d6e2db;
+  --border-strong: #a7beb3;
+  --focus-ring: #d99b26;
+
+  /* Semantic alerts */
+  --alert-error-bg: #fdf0ed;
+  --alert-error-border: #e5a598;
+  --alert-error-ink: #7f2314;
+  --alert-info-bg: #edf5f8;
+  --alert-info-border: #a6ccd9;
+  --alert-info-ink: #17495c;
+
+  /* Major change highlight */
+  --major-bg: #fcebe6;
+  --major-ink: #842815;
+  --major-border: #eab3a4;
+
+  /* 7-tier canonical legal status badges (WCAG AA >= 4.5:1) */
+  --status-internet_consultation-bg: #e0f2f7;
+  --status-internet_consultation-ink: #0f4c5c;
+  --status-bill-bg: #e8eaf6;
+  --status-bill-ink: #2c3a75;
+  --status-adopted_regulation-bg: #e2eefc;
+  --status-adopted_regulation-ink: #1a477d;
+  --status-scheduled_regulation-bg: #faefd6;
+  --status-scheduled_regulation-ink: #6b450a;
+  --status-active_regulation-bg: #e2f2e8;
+  --status-active_regulation-ink: #195236;
+  --status-government_info-bg: #ebefed;
+  --status-government_info-ink: #384c45;
+  --status-sector_news-bg: #f3e8f5;
+  --status-sector_news-ink: #5a2866;
+
+  /* Source status badges */
+  --source-ok-bg: #e2f2e8;
+  --source-ok-ink: #195236;
+  --source-error-bg: #fdf0ed;
+  --source-error-ink: #7f2314;
+  --source-degraded-bg: #faefd6;
+  --source-degraded-ink: #6b450a;
+  --source-manual-bg: #ebefed;
+  --source-manual-ink: #384c45;
+
+  /* Layout & rhythm */
+  --container-max: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(20, 61, 57, 0.05);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: #0e1917;
+  --bg-surface: #152522;
+  --bg-surface-subtle: #1c312d;
+  --bg-header: #0b2623;
+  --bg-header-accent: #1d4a41;
+  --ink-primary: #ebf4f0;
+  --ink-secondary: #c9ddd5;
+  --ink-muted: #a6bfb6;
+  --ink-on-header: #f2faf7;
+  --ink-on-header-muted: #b6d4ca;
+  --ink-on-accent: #09201c;
+
+  --accent: #5cd1b4;
+  --accent-hover: #7de0c8;
+  --accent-soft: #1a3b34;
+  --accent-border: #3a7567;
+  --border-subtle: #28423c;
+  --border-strong: #3e6159;
+  --focus-ring: #f2be54;
+
+  --alert-error-bg: #3b1c17;
+  --alert-error-border: #8a4336;
+  --alert-error-ink: #ffcdc2;
+  --alert-info-bg: #142f3a;
+  --alert-info-border: #386e82;
+  --alert-info-ink: #bce6f5;
+
+  --major-bg: #451e16;
+  --major-ink: #ffc2b3;
+  --major-border: #8a4336;
+
+  /* 7-tier canonical legal status badges (Dark WCAG AA >= 4.5:1) */
+  --status-internet_consultation-bg: #143640;
+  --status-internet_consultation-ink: #a5e3f5;
+  --status-bill-bg: #22294a;
+  --status-bill-ink: #c8d1ff;
+  --status-adopted_regulation-bg: #18304d;
+  --status-adopted_regulation-ink: #b0d2ff;
+  --status-scheduled_regulation-bg: #3d2c0e;
+  --status-scheduled_regulation-ink: #f7d586;
+  --status-active_regulation-bg: #163827;
+  --status-active_regulation-ink: #a1e8c0;
+  --status-government_info-bg: #24332e;
+  --status-government_info-ink: #cde0d8;
+  --status-sector_news-bg: #381f40;
+  --status-sector_news-ink: #e8c2f2;
+
+  --source-ok-bg: #163827;
+  --source-ok-ink: #a1e8c0;
+  --source-error-bg: #3b1c17;
+  --source-error-ink: #ffcdc2;
+  --source-degraded-bg: #3d2c0e;
+  --source-degraded-ink: #f7d586;
+  --source-manual-bg: #24332e;
+  --source-manual-ink: #cde0d8;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3);
+}

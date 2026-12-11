@@ -1,0 +1,19 @@
+# Agent coordination artifacts
+.agents/
+
+# Dependencies & environment secrets
+node_modules/
+.env
+.env.*
+
+# Build output (regenerated deterministically via `npm run build`)
+dist/
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db
+
+# Python / Playwright test caches
+__pycache__/
+.pytest_cache/

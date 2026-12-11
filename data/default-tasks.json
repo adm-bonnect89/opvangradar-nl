@@ -1,0 +1,44 @@
+[
+  {
+    "id": "a",
+    "articleId": "toeslag",
+    "title": "Ouderinformatie over kinderopvangtoeslag 2027 voorbereiden",
+    "targets": ["BSO", "KDV", "Gastouders"]
+  },
+  {
+    "id": "b",
+    "articleId": "inspectie",
+    "title": "Inspectiemodel voor onze opvang doornemen",
+    "targets": ["BSO", "KDV", "Gastouders"]
+  },
+  {
+    "id": "c",
+    "articleId": "taal",
+    "title": "Taaleisen en bewijsstukken controleren",
+    "targets": ["BSO", "KDV"]
+  },
+  {
+    "id": "d",
+    "articleId": "bkr",
+    "title": "BKR-berekening van de BSO controleren",
+    "targets": ["BSO"]
+  },
+  {
+    "id": "e",
+    "articleId": "prk",
+    "title": "Inschrijvings- en koppelprocedure PRK nalopen",
+    "targets": ["BSO", "KDV", "Gastouders"]
+  },
+  {
+    "id": "f",
+    "articleId": "financiering",
+    "title": "Ontwikkelingen nieuwe financiering blijven volgen",
+    "targets": ["BSO", "KDV", "Gastouders"]
+  },
+  {
+    "id": "g",
+    "articleId": "gastouder",
+    "title": "Nieuwe kwaliteitseisen gastouderopvang nalopen",
+    "targets": ["Gastouders"]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "name": "opvangradar-nl",
+  "version": "1.0.0-pilot",
+  "private": true,
+  "type": "module",
+  "description": "OpvangRadar NL — Onafhankelijk nieuwsplatform voor de Nederlandse kinderopvang (MoTech Solutions)",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "ingest": "node src/pipeline/runPipeline.mjs",
+    "verify:sources": "node scripts/verify-sources.mjs",
+    "test:contracts": "node --test tests/contracts.test.mjs",
+    "test:pipeline": "node --test tests/pipeline.test.mjs",
+    "test:all": "node --test tests/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --directory dist"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0.0",
+  "domainId": "kinderopvang-nl",
+  "domainName": "Kinderopvang Nederland",
+  "platformName": "OpvangRadar NL",
+  "language": "nl-NL",
+  "relevance": {
+    "minScore": 3,
+    "keywords": [
+      { "term": "wet kinderopvang", "weight": 5 },
+      { "term": "besluit kwaliteit kinderopvang", "weight": 5 },
+      { "term": "besluit kinderopvangtoeslag", "weight": 5 },
+      { "term": "wet financiering kinderopvang", "weight": 5 },
+      { "term": "kinderopvangtoeslag", "weight": 5 },
+      { "term": "kinderopvang", "weight": 4 },
+      { "term": "buitenschoolse opvang", "weight": 4 },
+      { "term": "kinderdagverblijf", "weight": 4 },
+      { "term": "gastouderopvang", "weight": 4 },
+      { "term": "gastouderbureau", "weight": 4 },
+      { "term": "personenregister kinderopvang", "weight": 4 },
+      { "term": "landelijk register kinderopvang", "weight": 4 },
+      { "term": "beroepskracht-kindratio", "weight": 4 },
+      { "term": "pedagogisch medewerker", "weight": 4 },
+      { "term": "taaleis kinderopvang", "weight": 4 },
+      { "term": "toezicht kinderopvang", "weight": 4 },
+      { "term": "kwaliteitseisen kinderopvang", "weight": 4 },
+      { "term": "financiering kinderopvang", "weight": 4 },
+      { "term": "bso", "weight": 3 },
+      { "term": "kdv", "weight": 3 },
+      { "term": "gastouder", "weight": 3 },
+      { "term": "peuteropvang", "weight": 3 },
+      { "term": "lrk", "weight": 3 },
+      { "term": "bkr", "weight": 3 },
+      { "term": "ggd-inspectie", "weight": 3 },
+      { "term": "prk", "weight": 2 },
+      { "term": "meldcode", "weight": 2 },
+      { "term": "vog", "weight": 1 }
+    ],
+    "exclusions": [
+      "asielopvang",
+      "crisisnoodopvang",
+      "noodopvang asielzoekers",
+      "maatschappelijke opvang",
+      "vrouwenopvang",
+      "nachtopvang",
+      "dierenopvang",
+      "omgevingsvergunning",
+      "kapvergunning",
+      "parkeervergunning",
+      "evenementenvergunning",
+      "bestemmingsplan"
+    ]
+  },
+  "categories": [
+    {
+      "id": "Wetgeving",
+      "label": "Wetgeving",
+      "description": "Wetten, besluiten, regelingen, internetconsultaties en Kamerbehandeling.",
+      "keywords": [
+        "wet ",
+        "wetsvoorstel",
+        "besluit",
+        "regeling",
+        "staatsblad",
+        "staatscourant",
+        "kamerstuk",
+        "amendement",
+        "motie",
+        "verzamelwet",
+        "internetconsultatie",
+        "raad van state",
+        "artikel 1."
+      ]
+    },
+    {
+      "id": "Financiën",
+      "label": "Financiën",
+      "description": "Kinderopvangtoeslag, maximumuurprijs, financieringsstelsel, tarieven en subsidies.",
+      "keywords": [
+        "toeslag",
+        "kinderopvangtoeslag",
+        "financiering",
+        "uurprijs",
+        "maximumuurprijs",
+        "indexatie",
+        "tarief",
+        "begroting",
+        "subsidie",
+        "inkomen",
+        "vergoeding",
+        "belastingdienst"
+      ]
+    },
+    {
+      "id": "Personeel",
+      "label": "Personeel",
+      "description": "Beroepskracht-kindratio (BKR), taaleis, diploma-eisen, inzet en scholing.",
+      "keywords": [
+        "personeel",
+        "pedagogisch medewerker",
+        "beroepskracht",
+        "bkr",
+        "beroepskracht-kindratio",
+        "taaleis",
+        "diploma",
+        "kwalificatie",
+        "inzet",
+        "cao",
+        "stage",
+        "invalkracht",
+        "drie-uursregeling"
+      ]
+    },
+    {
+      "id": "Toezicht",
+      "label": "Toezicht",
+      "description": "GGD-inspecties, toetsingskaders, handhaving, LRK en gemeentelijk toezicht.",
+      "keywords": [
+        "toezicht",
+        "ggd",
+        "inspectie",
+        "inspectierapport",
+        "modelformulier",
+        "toetsingskader",
+        "handhaving",
+        "lrk",
+        "landelijk register kinderopvang",
+        "gemeente",
+        "vng"
+      ]
+    },
+    {
+      "id": "Veiligheid",
+      "label": "Veiligheid",
+      "description": "Personenregister Kinderopvang (PRK), VOG, vierogenprincipe, meldcode en gezondheidsbeleid.",
+      "keywords": [
+        "veiligheid",
+        "personenregister",
+        "prk",
+        "vog",
+        "meldcode",
+        "kindermishandeling",
+        "vierogen",
+        "gezondheid",
+        "ehbo",
+        "kinder-ehbo",
+        "brandveiligheid",
+        "continue screening"
+      ]
+    },
+    {
+      "id": "Kwaliteit",
+      "label": "Kwaliteit",
+      "description": "Pedagogisch beleid, groepsgrootte, mentor, kwaliteitsnormen en ouderinspraak.",
+      "keywords": [
+        "kwaliteit",
+        "kwaliteitseisen",
+        "pedagogisch beleid",
+        "pedagogisch beleidsplan",
+        "mentor",
+        "groepsgrootte",
+        "vaste gezichten",
+        "oudercommissie",
+        "kwaliteitsverbetering"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "BSO",
+      "label": "Buitenschoolse opvang (BSO)",
+      "shortLabel": "BSO",
+      "keywords": [
+        "bso",
+        "buitenschoolse opvang",
+        "buitenschoolse",
+        "schoolgaande kinderen",
+        "naschoolse",
+        "voorschoolse"
+      ]
+    },
+    {
+      "id": "KDV",
+      "label": "Kinderdagverblijf (KDV)",
+      "shortLabel": "KDV",
+      "keywords": [
+        "kdv",
+        "kinderdagverblijf",
+        "dagopvang",
+        "peuteropvang",
+        "baby",
+        "dreumes",
+        "peuter",
+        "0 tot 4"
+      ]
+    },
+    {
+      "id": "Gastouders",
+      "label": "Gastouderopvang & gastouderbureaus",
+      "shortLabel": "Gastouders",
+      "keywords": [
+        "gastouder",
+        "gastouders",
+        "gastouderopvang",
+        "gastouderbureau",
+        "gastouderbureaus"
+      ]
+    }
+  ],
+  "defaultTargets": ["BSO", "KDV", "Gastouders"],
+  "legalStatuses": [
+    {
+      "code": "internet_consultation",
+      "label": "Internetconsultatie",
+      "shortLabel": "Consultatie",
+      "badgeTone": "info",
+      "description": "Ontwerpregelgeving waarop organisaties en burgers tijdelijk kunnen reageren voordat een definitief voorstel wordt ingediend.",
+      "signals": {
+        "sourceIds": ["internetconsultatie"],
+        "urlPatterns": ["internetconsultatie.nl"],
+        "keywords": ["internetconsultatie", "consultatie", "ontwerpbesluit", "ontwerpwetsvoorstel"]
+      }
+    },
+    {
+      "code": "bill",
+      "label": "Wetsvoorstel",
+      "shortLabel": "Wetsvoorstel",
+      "badgeTone": "warning",
+      "description": "Voorstel in behandeling bij Raad van State, Tweede Kamer of Eerste Kamer; nog niet definitief vastgesteld.",
+      "signals": {
+        "sourceIds": ["tweedekamer", "raadvanstate"],
+        "urlPatterns": ["tweedekamer.nl", "raadvanstate.nl/adviezen", "/kst-"],
+        "keywords": ["wetsvoorstel", "advies raad van state", "kamerstuk", "motie", "amendement", "in behandeling"]
+      }
+    },
+    {
+      "code": "adopted_regulation",
+      "label": "Aangenomen regelgeving",
+      "shortLabel": "Aangenomen",
+      "badgeTone": "accent",
+      "description": "Regelgeving die door het parlement is aangenomen of bestuurlijk is goedgekeurd, in afwachting van publicatie of ingangsdatum.",
+      "signals": {
+        "sourceIds": [],
+        "urlPatterns": [],
+        "keywords": ["aangenomen", "ingestemd door de eerste kamer", "aanvaard", "goedgekeurd"]
+      }
+    },
+    {
+      "code": "scheduled_regulation",
+      "label": "Vastgestelde regelgeving met toekomstige ingangsdatum",
+      "shortLabel": "Vastgesteld (toekomstig)",
+      "badgeTone": "scheduled",
+      "description": "Officieel gepubliceerde regelgeving (zoals Staatsblad of Staatscourant) die op een vastgestelde toekomstige datum ingaat.",
+      "signals": {
+        "sourceIds": [],
+        "urlPatterns": ["/stb-", "/stcrt-"],
+        "keywords": ["staatsblad", "staatscourant", "treedt in werking", "per 1 januari", "per 1 juli", "vanaf 1 januari", "vanaf 1 juli"]
+      }
+    },
+    {
+      "code": "active_regulation",
+      "label": "Geldende regelgeving",
+      "shortLabel": "Geldend",
+      "badgeTone": "success",
+      "description": "Huidige geldende wet- en regelgeving waaraan kinderopvangorganisaties nu moeten voldoen.",
+      "signals": {
+        "sourceIds": ["wetten_overheid"],
+        "urlPatterns": ["wetten.overheid.nl", "BWBR"],
+        "keywords": ["geldend", "van kracht", "wet kinderopvang", "huidige regelgeving", "verplicht"]
+      }
+    },
+    {
+      "code": "government_info",
+      "label": "Overheidsinformatie",
+      "shortLabel": "Overheidsinfo",
+      "badgeTone": "neutral",
+      "description": "Officiële toelichting, nieuwsberichten, handreikingen en beleidspagina's van ministeries en uitvoeringsorganisaties.",
+      "signals": {
+        "sourceIds": ["rijksoverheid", "toeslagen", "duo"],
+        "urlPatterns": ["rijksoverheid.nl", "belastingdienst.nl", "duo.nl"],
+        "keywords": ["vraag en antwoord", "toelichting", "handreiking", "modelformulier", "nieuwsbericht"]
+      }
+    },
+    {
+      "code": "sector_news",
+      "label": "Branchenieuws",
+      "shortLabel": "Branchenieuws",
+      "badgeTone": "muted",
+      "description": "Relevante berichten van koepels en toezichtpartners (zoals VNG en GGD GHOR Nederland) met impact op de praktijk.",
+      "signals": {
+        "sourceIds": ["vng", "ggdghor"],
+        "urlPatterns": ["vng.nl", "ggdghor.nl"],
+        "keywords": ["vng", "ggd ghor", "gemeenten", "sector", "branche"]
+      }
+    }
+  ],
+  "actionTemplates": {
+    "byStatus": {
+      "internet_consultation": "Beoordeel of de voorgestelde wijziging impact heeft op uw opvang en overweeg om vóór de sluitingsdatum te reageren via Internetconsultatie.nl.",
+      "bill": "Volg de verdere behandeling in de Tweede en Eerste Kamer; wijzig uw beleid pas na definitieve vaststelling.",
+      "adopted_regulation": "Houd de publicatie in het Staatsblad en de definitieve ingangsdatum in de gaten en plan alvast de interne voorbereiding.",
+      "scheduled_regulation": "Plan de benodigde aanpassingen in beleid, administratie en oudercommunicatie ruim vóór de ingangsdatum."
+    },
+    "byCategory": {
+      "Wetgeving": "Controleer welke onderdelen van de regeling voor uw opvangsoort gelden en noteer relevante data in de jaarplanning.",
+      "Financiën": "Controleer de gevolgen voor tarieven, begroting en oudercommunicatie en informeer ouders tijdig over wijzigingen.",
+      "Personeel": "Controleer roosters, diploma- en taaleisen en bespreek mogelijke gevolgen met leidinggevenden en HR.",
+      "Toezicht": "Vergelijk uw actuele beleid en locatiedossiers met het geldende GGD-toetsingskader vóór de volgende inspectie.",
+      "Veiligheid": "Controleer of PRK-koppelingen, VOG's en het veiligheids- en gezondheidsbeleid volledig actueel zijn.",
+      "Kwaliteit": "Beoordeel of het pedagogisch beleidsplan en de werkafspraken op de groep moeten worden bijgewerkt."
+    },
+    "default": "Lees de officiële bron en beoordeel samen met de locatieverantwoordelijke of actie voor uw organisatie nodig is."
+  }
+}

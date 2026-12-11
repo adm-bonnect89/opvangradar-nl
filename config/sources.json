@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedAt": "2026-12-11",
+  "sources": [
+    {
+      "sourceId": "officielebekendmakingen",
+      "name": "Officiële Bekendmakingen (KOOP SRU 2.0)",
+      "domain": "officielebekendmakingen.nl",
+      "homepageUrl": "https://zoek.officielebekendmakingen.nl/",
+      "endpoint": "https://repository.overheid.nl/sru?operation=searchRetrieve&version=2.0&maximumRecords=5&query=c.product-area==officielepublicaties%20AND%20(w.publicatienaam==Staatsblad%20OR%20w.publicatienaam==Staatscourant%20OR%20w.publicatienaam==Kamerstuk)%20AND%20dt.title%20any%20kinderopvang%20sortBy%20dt.modified/sort.descending",
+      "secondaryEndpoints": [],
+      "connectorType": "koop_sru_2",
+      "tier": 1,
+      "mode": "automated",
+      "defaultLegalStatusCode": "scheduled_regulation",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "officielebekendmakingen.nl",
+        "zoek.officielebekendmakingen.nl",
+        "repository.overheid.nl"
+      ],
+      "canonicalItemUrlTemplate": "https://zoek.officielebekendmakingen.nl/{identifier}.html",
+      "notes": "KOOP SRU 2.0 gefilterd op Staatsblad, Staatscourant en Kamerstuk om lokale Gemeenteblad-meldingen uit te sluiten."
+    },
+    {
+      "sourceId": "tweedekamer",
+      "name": "Tweede Kamer (Gegevensmagazijn OData v4)",
+      "domain": "tweedekamer.nl",
+      "homepageUrl": "https://www.tweedekamer.nl/",
+      "endpoint": "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak?$filter=contains(tolower(Onderwerp),'kinderopvang')%20and%20Verwijderd%20eq%20false&$orderby=GewijzigdOp%20desc&$top=5",
+      "secondaryEndpoints": [],
+      "connectorType": "tweedekamer_odata_v4",
+      "tier": 1,
+      "mode": "automated",
+      "defaultLegalStatusCode": "bill",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "tweedekamer.nl",
+        "www.tweedekamer.nl",
+        "gegevensmagazijn.tweedekamer.nl"
+      ],
+      "notes": "Officiële JSON OData v4 API voor Kamerzaken (moties, amendementen, wetsvoorstellen). Gebruik DocumentNummer (niet Nummer) bij eventuele Document-queries."
+    },
+    {
+      "sourceId": "raadvanstate",
+      "name": "Raad van State (Adviezen & Nieuws RSS)",
+      "domain": "raadvanstate.nl",
+      "homepageUrl": "https://www.raadvanstate.nl/adviezen/",
+      "endpoint": "https://www.raadvanstate.nl/adviezen/?zoeken_term=kinderopvang&rss=true",
+      "secondaryEndpoints": [
+        "https://www.raadvanstate.nl/actueel/nieuws/?rss=true"
+      ],
+      "connectorType": "rss",
+      "tier": 1,
+      "mode": "automated",
+      "defaultLegalStatusCode": "bill",
+      "requiresKeywordFilter": false,
+      "secondaryRequiresKeywordFilter": true,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "raadvanstate.nl",
+        "www.raadvanstate.nl"
+      ],
+      "notes": "Gebruik exact de parameter zoeken_term=kinderopvang&rss=true; andere parameters worden stilzwijgend genegeerd."
+    },
+    {
+      "sourceId": "rijksoverheid",
+      "name": "Rijksoverheid (Officiële RSS API)",
+      "domain": "rijksoverheid.nl",
+      "homepageUrl": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/kinderopvang/vraag-en-antwoord",
+      "endpoint": "https://www.rijksoverheid.nl/api/rss?query=%7B%22filters%22%3A%5B%5D%2C%22resultSearchTerm%22%3A%22kinderopvang%22%2C%22pageTitle%22%3A%22Kinderopvang%22%7D",
+      "secondaryEndpoints": [],
+      "connectorType": "rss",
+      "tier": 1,
+      "mode": "automated",
+      "defaultLegalStatusCode": "government_info",
+      "requiresKeywordFilter": false,
+      "requiresGzip": true,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "rijksoverheid.nl",
+        "www.rijksoverheid.nl"
+      ],
+      "notes": "Vervanger van het vervallen feeds.rijksoverheid.nl. Retourneert gzip-gecomprimeerde RSS 2.0 XML."
+    },
+    {
+      "sourceId": "wetten_overheid",
+      "name": "Wetten.overheid.nl (KOOP BWB SRU 1.2)",
+      "domain": "wetten.overheid.nl",
+      "homepageUrl": "https://wetten.overheid.nl/",
+      "endpoint": "https://zoekservice.overheid.nl/sru/Search?version=1.2&operation=searchRetrieve&x-connection=BWB&maximumRecords=3&query=dcterms.identifier==BWBR0017017%20sortBy%20dcterms.modified/sort.descending",
+      "secondaryEndpoints": [],
+      "connectorType": "koop_bwb_sru_1_2",
+      "tier": 1,
+      "mode": "automated",
+      "defaultLegalStatusCode": "active_regulation",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "trackedBwbIds": [
+        "BWBR0017017"
+      ],
+      "allowedDomains": [
+        "wetten.overheid.nl",
+        "zoekservice.overheid.nl",
+        "repository.officiele-overheidspublicaties.nl"
+      ],
+      "notes": "BWB SRU 1.2 op BWBR0017017 (Wet kinderopvang). SRU 2.0 retourneert 0 records voor BWB en dcterms.title wordt niet ondersteund."
+    },
+    {
+      "sourceId": "internetconsultatie",
+      "name": "Internetconsultatie.nl (Open Consultaties RSS)",
+      "domain": "internetconsultatie.nl",
+      "homepageUrl": "https://www.internetconsultatie.nl/",
+      "endpoint": "https://www.internetconsultatie.nl/rss/feed",
+      "secondaryEndpoints": [],
+      "connectorType": "rss",
+      "tier": 1,
+      "mode": "automated",
+      "defaultLegalStatusCode": "internet_consultation",
+      "requiresKeywordFilter": true,
+      "requiresGzip": false,
+      "missingPubDate": true,
+      "allowedDomains": [
+        "internetconsultatie.nl",
+        "www.internetconsultatie.nl"
+      ],
+      "notes": "RSS 2.0 zonder <pubDate>-element; connector registreert ophaaldatum als fallback en filtert op kinderopvang-trefwoorden."
+    },
+    {
+      "sourceId": "vng",
+      "name": "VNG — Vereniging van Nederlandse Gemeenten (Nieuws RSS)",
+      "domain": "vng.nl",
+      "homepageUrl": "https://vng.nl/",
+      "endpoint": "https://vng.nl/rss/nieuws.xml",
+      "secondaryEndpoints": [],
+      "connectorType": "rss",
+      "tier": 1,
+      "mode": "automated",
+      "defaultLegalStatusCode": "sector_news",
+      "requiresKeywordFilter": true,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "vng.nl",
+        "www.vng.nl"
+      ],
+      "notes": "Gebruik uitsluitend /rss/nieuws.xml (max. 30 recente berichten). VNG HTML-pagina's tonen een JS Proof-of-Work challenge en mogen niet worden gescrapet."
+    },
+    {
+      "sourceId": "ggdghor",
+      "name": "GGD GHOR Nederland (Zoek-RSS)",
+      "domain": "ggdghor.nl",
+      "homepageUrl": "https://ggdghor.nl/onderwerp/jeugd/toezicht-kinderopvang/",
+      "endpoint": "https://ggdghor.nl/?s=kinderopvang&feed=rss2",
+      "secondaryEndpoints": [],
+      "connectorType": "rss",
+      "tier": 2,
+      "mode": "automated",
+      "defaultLegalStatusCode": "sector_news",
+      "requiresKeywordFilter": true,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "minPublishedDate": "2025-01-01",
+      "allowedDomains": [
+        "ggdghor.nl",
+        "www.ggdghor.nl"
+      ],
+      "notes": "WordPress REST API geeft HTTP 401 en /feed/ is leeg. Zoek-RSS bevat oudere overzichtspagina's; filter op minPublishedDate >= 2025-01-01."
+    },
+    {
+      "sourceId": "toeslagen",
+      "name": "Belastingdienst / Toeslagen (Kinderopvangtoeslag)",
+      "domain": "toeslagen.nl",
+      "homepageUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/kinderopvangtoeslag/kinderopvangtoeslag",
+      "endpoint": null,
+      "secondaryEndpoints": [],
+      "connectorType": "manual_only",
+      "tier": 3,
+      "mode": "manual_only",
+      "defaultLegalStatusCode": "government_info",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "toeslagen.nl",
+        "www.toeslagen.nl",
+        "belastingdienst.nl",
+        "www.belastingdienst.nl"
+      ],
+      "manualReason": "Geen officiële RSS-feed of nieuws-API beschikbaar; toeslagen.nl verwijst door naar belastingdienst.nl. Handmatige redactiecontrole vereist.",
+      "notes": "Toon eerlijk als handmatige bron (manual_only) in bronstatus en Bronnen-overzicht."
+    },
+    {
+      "sourceId": "duo",
+      "name": "DUO — Dienst Uitvoering Onderwijs (LRK & PRK)",
+      "domain": "duo.nl",
+      "homepageUrl": "https://duo.nl/zakelijk/kinderopvang/",
+      "endpoint": null,
+      "secondaryEndpoints": [],
+      "connectorType": "manual_only",
+      "tier": 3,
+      "mode": "manual_only",
+      "defaultLegalStatusCode": "government_info",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "duo.nl",
+        "www.duo.nl",
+        "landelijkregisterkinderopvang.nl",
+        "www.landelijkregisterkinderopvang.nl"
+      ],
+      "manualReason": "Geen officiële RSS-feed of nieuws-API beschikbaar (/rss geeft soft-404 naar error/404.jsp). Handmatige redactiecontrole vereist.",
+      "notes": "Beheert Landelijk Register Kinderopvang (LRK) en Personenregister Kinderopvang (PRK). Toon eerlijk als manual_only."
+    }
+  ]
+}

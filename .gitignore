@@ -5,9 +5,13 @@
 node_modules/
 .env
 .env.*
+*.pem
+*.key
 
-# Build output (regenerated deterministically via `npm run build`)
+# Build & local hosting output (regenerated deterministically via `npm run build`)
 dist/
+.netlify/
+coverage/
 
 # Logs & OS clutter
 *.log

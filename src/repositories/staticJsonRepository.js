@@ -35,28 +35,33 @@ export class StaticJsonRepository extends ArticleRepository {
     this._overlayKey = overlayKey;
     /** @type {{ approved: import('./articleRepository.js').Article[], rejectedIds: string[] }} */
     this._memoryOverlay = { approved: [], rejectedIds: [] };
+    this._storageWriteFailed = false;
+  }
+
+  /**
+   * Returns a safe deep copy of the in-memory editorial overlay.
+   */
+  _cloneMemoryOverlay() {
+    return {
+      approved: this._memoryOverlay.approved.map((item) => ({ ...item, targets: [...item.targets] })),
+      rejectedIds: [...this._memoryOverlay.rejectedIds],
+    };
   }
 
   /**
    * Reads the editorial overlay safely, falling back to in-memory state if
-   * localStorage is unavailable, throws, or contains corrupt JSON.
+   * localStorage is unavailable, previously failed a write, throws, or contains corrupt JSON.
    */
   _readOverlay() {
-    if (!this._storage) {
-      return {
-        approved: this._memoryOverlay.approved.map((item) => ({ ...item, targets: [...item.targets] })),
-        rejectedIds: [...this._memoryOverlay.rejectedIds],
-      };
+    if (!this._storage || this._storageWriteFailed) {
+      return this._cloneMemoryOverlay();
     }
 
     let raw = null;
     try {
       raw = this._storage.getItem(this._overlayKey);
     } catch {
-      return {
-        approved: this._memoryOverlay.approved.map((item) => ({ ...item, targets: [...item.targets] })),
-        rejectedIds: [...this._memoryOverlay.rejectedIds],
-      };
+      return this._cloneMemoryOverlay();
     }
 
     if (!raw) {
@@ -104,7 +109,9 @@ export class StaticJsonRepository extends ArticleRepository {
     if (!this._storage) return;
     try {
       this._storage.setItem(this._overlayKey, JSON.stringify(this._memoryOverlay));
+      this._storageWriteFailed = false;
     } catch {
+      this._storageWriteFailed = true;
       // Swallow QuotaExceededError / SecurityError; in-memory overlay remains active.
     }
   }

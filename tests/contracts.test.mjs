@@ -325,6 +325,24 @@ describe('URL Sanitization & Schema Validators', () => {
     }
   });
 
+  it('sanitizeHttpsUrl rejects embedded credentials and ASCII control characters', () => {
+    const rejected = [
+      'https://user:pass@evil.test',
+      'https://www.rijksoverheid.nl@evil.test/fake',
+      'https://:secret@evil.test/path',
+      'https://example.com/\x00evil',
+      'https://example.com/a\nb',
+      'https://example.com/a\r\nb',
+      'https://example.com/a\tb',
+      'https://example.com/a\x1fb',
+      'https://example.com/a\x7fb',
+    ];
+
+    for (const bad of rejected) {
+      assert.equal(sanitizeHttpsUrl(bad), null, `Expected null for ${JSON.stringify(bad)}`);
+    }
+  });
+
   it('validateArticle rejects invalid legalStatus mismatch, category, targets, URL, and editorialStatus', () => {
     const badArticle = makeSampleDraft({
       legalStatusCode: 'bill',
@@ -391,6 +409,52 @@ describe('StaticJsonRepository', () => {
     );
   });
 
+  it('filters out published and draft articles with credential-embedded or control-char URLs', async () => {
+    const maliciousPublished = [
+      makeSampleDraft({ id: 'pub-ok', editorialStatus: 'published' }),
+      makeSampleDraft({
+        id: 'pub-cred',
+        editorialStatus: 'published',
+        sourceUrl: 'https://www.rijksoverheid.nl@evil.test/fake',
+      }),
+      makeSampleDraft({
+        id: 'pub-ctrl',
+        editorialStatus: 'published',
+        sourceUrl: 'https://www.rijksoverheid.nl/a\nb',
+      }),
+    ];
+    const maliciousDrafts = [
+      makeSampleDraft({ id: 'draft-ok', editorialStatus: 'concept' }),
+      makeSampleDraft({
+        id: 'draft-cred',
+        editorialStatus: 'concept',
+        sourceUrl: 'https://user:pass@evil.test/doc',
+      }),
+      makeSampleDraft({
+        id: 'draft-ctrl',
+        editorialStatus: 'concept',
+        sourceUrl: 'https://www.rijksoverheid.nl/\x00evil',
+      }),
+    ];
+
+    const repo = new StaticJsonRepository({
+      fetchImpl: createFileFetch(dataDir, {
+        'published-articles.json': maliciousPublished,
+        'draft-queue.json': maliciousDrafts,
+      }),
+      storage: createMemoryStorage(),
+    });
+
+    assert.deepEqual(
+      (await repo.getPublishedArticles()).map((a) => a.id),
+      ['pub-ok']
+    );
+    assert.deepEqual(
+      (await repo.getDraftArticles()).map((a) => a.id),
+      ['draft-ok']
+    );
+  });
+
   it('handles missing draft-queue.json (404) cleanly and supports approveDraft, rejectDraft, exportPublishedJson', async () => {
     const emptyRepo = new StaticJsonRepository({
       fetchImpl: createFileFetch(dataDir, { 'draft-queue.json': null }),
@@ -448,6 +512,57 @@ describe('StaticJsonRepository', () => {
       storage: corruptStorage,
     });
     assert.equal((await corruptRepo.getPublishedArticles()).length, 7);
+  });
+
+  it('preserves approveDraft and rejectDraft in memory when storage.setItem throws QuotaExceededError while getItem succeeds', async () => {
+    const draft1 = makeSampleDraft({ id: 'quota-draft-1', sourceId: 'tk:quota-1' });
+    const draft2 = makeSampleDraft({ id: 'quota-draft-2', sourceId: 'tk:quota-2' });
+
+    const quotaStorageNull = {
+      getItem() {
+        return null;
+      },
+      setItem() {
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      },
+    };
+
+    const repoNull = new StaticJsonRepository({
+      fetchImpl: createFileFetch(dataDir, { 'draft-queue.json': [draft1, draft2] }),
+      storage: quotaStorageNull,
+    });
+
+    const approved = await repoNull.approveDraft('quota-draft-1');
+    assert.ok(approved);
+    assert.equal(approved.editorialStatus, 'published');
+
+    const rejected = await repoNull.rejectDraft('quota-draft-2');
+    assert.equal(rejected, true);
+
+    const publishedAfter = await repoNull.getPublishedArticles();
+    const draftsAfter = await repoNull.getDraftArticles();
+    assert.equal(publishedAfter.length, 8);
+    assert.ok(publishedAfter.some((a) => a.id === 'quota-draft-1' && a.editorialStatus === 'published'));
+    assert.deepEqual(draftsAfter, []);
+
+    const quotaStorageStale = {
+      getItem() {
+        return JSON.stringify({ approved: [], rejectedIds: [] });
+      },
+      setItem() {
+        throw new DOMException('Quota exceeded', 'QuotaExceededError');
+      },
+    };
+
+    const repoStale = new StaticJsonRepository({
+      fetchImpl: createFileFetch(dataDir, { 'draft-queue.json': [draft1, draft2] }),
+      storage: quotaStorageStale,
+    });
+
+    assert.ok(await repoStale.approveDraft('quota-draft-1'));
+    assert.equal(await repoStale.rejectDraft('quota-draft-2'), true);
+    assert.equal((await repoStale.getPublishedArticles()).length, 8);
+    assert.deepEqual(await repoStale.getDraftArticles(), []);
   });
 
   it('returns valid SourceStatusReport when present and honest error fallback when missing or unreachable', async () => {

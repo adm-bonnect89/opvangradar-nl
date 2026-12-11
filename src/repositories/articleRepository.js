@@ -109,7 +109,8 @@ const REPOSITORY_METHODS = Object.freeze([
 
 /**
  * Validates and normalizes an external URL, strictly allowing only `https:` URLs
- * with a non-empty hostname. Blocks `javascript:`, `data:`, `vbscript:`, `http:`, `file:`, etc.
+ * with a non-empty hostname, no ASCII control characters, and no embedded credentials.
+ * Blocks `javascript:`, `data:`, `vbscript:`, `http:`, `file:`, userinfo spoofing, etc.
  *
  * @param {unknown} rawUrl
  * @returns {string | null}
@@ -118,11 +119,13 @@ export function sanitizeHttpsUrl(rawUrl) {
   if (typeof rawUrl !== 'string') return null;
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
+  if (/[\u0000-\u001F\u007F]/.test(trimmed)) return null;
 
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:') return null;
     if (!parsed.hostname) return null;
+    if (parsed.username || parsed.password) return null;
     return parsed.href;
   } catch {
     return null;

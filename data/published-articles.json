@@ -1,5 +1,83 @@
 [
   {
+    "id": "officielebekendmakingen-kst-37020-vi-133",
+    "sourceId": "officielebekendmakingen:kst-37020-vi-133",
+    "title": "Motie van het lid Coenradie c.s. over een verplichte VOG P invoeren voor medewerkers in de kinderopvang",
+    "publishedAt": "2026-12-08",
+    "effectiveDate": null,
+    "effectiveLabel": "Zie officiële bron",
+    "legalStatus": "Wetsvoorstel",
+    "legalStatusCode": "bill",
+    "category": "Wetgeving",
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
+    "isMajorChange": false,
+    "readingTimeMinutes": 1,
+    "whatChanged": "Kamerstuk (Motie) van Tweede Kamer der Staten-Generaal: Motie van het lid Coenradie c.s.",
+    "summary": "Kamerstuk (Motie) van Tweede Kamer der Staten-Generaal: Motie van het lid Coenradie c.s. over een verplichte VOG P invoeren voor medewerkers in de kinderopvang. Dossier: Vaststelling van de begrotingsstaten van het Ministerie van Justitie en Veiligheid (VI) voor het jaar 2027. Onderwerp: Financiën | Begroting.",
+    "action": "Volg de verdere behandeling in de Tweede en Eerste Kamer; wijzig uw beleid pas na definitieve vaststelling.",
+    "sourceName": "Kamerstuk (kst-37020-VI-133)",
+    "sourceDomain": "officielebekendmakingen.nl",
+    "sourceUrl": "https://zoek.officielebekendmakingen.nl/kst-37020-VI-133.html",
+    "sourceCheckedAt": "2026-12-11",
+    "editorialStatus": "published"
+  },
+  {
+    "id": "tweedekamer-2026z26510",
+    "sourceId": "tweedekamer:2026z26510",
+    "title": "Brief regering: Veiligheid, regeldruk en toezicht kinderopvang",
+    "publishedAt": "2026-11-26",
+    "effectiveDate": null,
+    "effectiveLabel": "Zie officiële bron",
+    "legalStatus": "Wetsvoorstel",
+    "legalStatusCode": "bill",
+    "category": "Toezicht",
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
+    "isMajorChange": true,
+    "readingTimeMinutes": 1,
+    "whatChanged": "Brief regering (2026Z26510) in de Tweede Kamer; vergaderjaar 2026-2027; dossier: Kinderopvang; status: Vrijgegeven; onderwerp: Veiligheid, regeldruk en toezicht kinderopvang.",
+    "summary": "Brief regering (2026Z26510) in de Tweede Kamer; vergaderjaar 2026-2027; dossier: Kinderopvang; status: Vrijgegeven; onderwerp: Veiligheid, regeldruk en toezicht kinderopvang.",
+    "action": "Volg de verdere behandeling in de Tweede en Eerste Kamer; wijzig uw beleid pas na definitieve vaststelling.",
+    "sourceName": "Tweede Kamer (2026Z26510)",
+    "sourceDomain": "tweedekamer.nl",
+    "sourceUrl": "https://www.tweedekamer.nl/zoeken?qry=2026Z26510",
+    "sourceCheckedAt": "2026-12-11",
+    "editorialStatus": "published"
+  },
+  {
+    "id": "wetten-overheid-bwbr0017017-2026-08-01",
+    "sourceId": "wetten_overheid:bwbr0017017-2026-08-01",
+    "title": "Wet kinderopvang (BWBR0017017)",
+    "publishedAt": "2026-08-01",
+    "effectiveDate": "2026-08-01",
+    "effectiveLabel": "1 augustus 2026",
+    "legalStatus": "Geldende regelgeving",
+    "legalStatusCode": "active_regulation",
+    "category": "Wetgeving",
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
+    "isMajorChange": true,
+    "readingTimeMinutes": 1,
+    "whatChanged": "Geldende geconsolideerde wet (BWBR0017017); geldig vanaf 2026-08-01; verantwoordelijk ministerie: Sociale Zaken en Werkgelegenheid; domein: Familie, jeugd en gezin.",
+    "summary": "Geldende geconsolideerde wet (BWBR0017017); geldig vanaf 2026-08-01; verantwoordelijk ministerie: Sociale Zaken en Werkgelegenheid; domein: Familie, jeugd en gezin.",
+    "action": "Controleer welke onderdelen van de regeling voor uw opvangsoort gelden en noteer relevante data in de jaarplanning.",
+    "sourceName": "Wetten.overheid.nl (BWBR0017017)",
+    "sourceDomain": "wetten.overheid.nl",
+    "sourceUrl": "https://wetten.overheid.nl/BWBR0017017/2026-08-01",
+    "sourceCheckedAt": "2026-12-11",
+    "editorialStatus": "published"
+  },
+  {
     "id": "toeslag",
     "sourceId": "officielebekendmakingen:stb-2026-391",
     "title": "Kinderopvangtoeslag gaat in 2027 omhoog",
@@ -9,7 +87,11 @@
     "legalStatus": "Vastgestelde regelgeving met toekomstige ingangsdatum",
     "legalStatusCode": "scheduled_regulation",
     "category": "Financiën",
-    "targets": ["BSO", "KDV", "Gastouders"],
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
     "isMajorChange": true,
     "readingTimeMinutes": 1,
     "whatChanged": "Voor ouders met een gezamenlijk toetsingsinkomen tot ongeveer € 72.000 stijgt de vergoeding vanaf 2027 naar 96% van de maximumuurprijs.",
@@ -31,7 +113,11 @@
     "legalStatus": "Wetsvoorstel",
     "legalStatusCode": "bill",
     "category": "Wetgeving",
-    "targets": ["BSO", "KDV", "Gastouders"],
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
     "isMajorChange": true,
     "readingTimeMinutes": 1,
     "whatChanged": "Het kabinet wil de kinderopvangtoeslag vervangen door een directe subsidie aan opvangorganisaties; de Raad van State heeft advies uitgebracht over dit wetsvoorstel.",
@@ -53,7 +139,11 @@
     "legalStatus": "Overheidsinformatie",
     "legalStatusCode": "government_info",
     "category": "Toezicht",
-    "targets": ["BSO", "KDV", "Gastouders"],
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
     "isMajorChange": false,
     "readingTimeMinutes": 1,
     "whatChanged": "De overheid publiceert afzonderlijke inspectiemodellen waarmee toezichthouders de kwaliteit van onder andere BSO en dagopvang beoordelen.",
@@ -75,7 +165,9 @@
     "legalStatus": "Geldende regelgeving",
     "legalStatusCode": "active_regulation",
     "category": "Wetgeving",
-    "targets": ["Gastouders"],
+    "targets": [
+      "Gastouders"
+    ],
     "isMajorChange": false,
     "readingTimeMinutes": 1,
     "whatChanged": "Sinds juli 2026 gelden aanvullende kwaliteitseisen voor gastouders en gastouderbureaus, waaronder eisen rond pedagogische kennis.",
@@ -97,7 +189,10 @@
     "legalStatus": "Geldende regelgeving",
     "legalStatusCode": "active_regulation",
     "category": "Personeel",
-    "targets": ["BSO", "KDV"],
+    "targets": [
+      "BSO",
+      "KDV"
+    ],
     "isMajorChange": false,
     "readingTimeMinutes": 1,
     "whatChanged": "Voor BSO-medewerkers geldt in beginsel niveau 2F of B1 en voor dagopvang 3F of B2 voor mondeling Nederlands, met uitzonderingen en overgangsbepalingen.",
@@ -119,7 +214,9 @@
     "legalStatus": "Geldende regelgeving",
     "legalStatusCode": "active_regulation",
     "category": "Personeel",
-    "targets": ["BSO"],
+    "targets": [
+      "BSO"
+    ],
     "isMajorChange": false,
     "readingTimeMinutes": 1,
     "whatChanged": "De minimale inzet van beroepskrachten wordt bij de BSO berekend voor het kindercentrum in plaats van voor iedere afzonderlijke groep.",
@@ -141,7 +238,11 @@
     "legalStatus": "Overheidsinformatie",
     "legalStatusCode": "government_info",
     "category": "Veiligheid",
-    "targets": ["BSO", "KDV", "Gastouders"],
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
     "isMajorChange": false,
     "readingTimeMinutes": 1,
     "whatChanged": "Doorlopende screeningsverplichting via het Personenregister Kinderopvang voor mensen die werken, wonen of structureel aanwezig zijn op een opvangadres.",

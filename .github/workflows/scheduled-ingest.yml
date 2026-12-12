@@ -1,0 +1,65 @@
+name: Scheduled Official Source Ingest (PR Only)
+
+on:
+  schedule:
+    # Elke maandag en donderdag om 06:00 UTC (07:00/08:00 NL-tijd)
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: scheduled-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify official NL sources
+        run: npm run verify:sources
+
+      - name: Run 10-step news ingest pipeline (concept-only)
+        run: npm run ingest
+
+      - name: Run build and verification tests
+        run: |
+          npm run build
+          npm run test:all
+
+      - name: Check for data changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain data/draft-queue.json data/source-status.json)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create Pull Request with updated concept queue
+        if: steps.changes.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="chore/scheduled-ingest-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/draft-queue.json data/source-status.json
+          git commit -m "chore(ingest): update concept draft queue and source status"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(ingest): nieuwe overheidsberichten (concept-wachtrij)" \
+            --body "Automatische verversing van de officiële NL-bronnen via \`npm run verify:sources\` en \`npm run ingest\`. Alle nieuwe berichten hebben \`editorialStatus: \"concept\"\` en wachten op menselijke goedkeuring in het tabblad **Redactie**."

@@ -15,6 +15,7 @@
     "test:contracts": "node --test tests/contracts.test.mjs",
     "test:pipeline": "node --test tests/pipeline.test.mjs",
     "test:all": "node --test tests/*.test.mjs",
-    "serve": "python3 -m http.server 8080 --directory dist"
+    "serve": "python3 -m http.server 8080 --directory dist",
+    "seed:supabase": "node scripts/generate-supabase-seed.mjs"
   }
 }

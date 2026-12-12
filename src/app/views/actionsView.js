@@ -129,6 +129,68 @@ export function renderActionsView({ store, actions }) {
     );
   }
 
+  const allTasks = [
+    ...defaultTasks.map((t) => ({ ...t, isCustom: false })),
+    ...customTasks.map((t) => ({ ...t, isCustom: true })),
+  ];
+  const totalCount = allTasks.length;
+  const doneCount = allTasks.filter((t) => store.isTaskDone(t.id)).length;
+  const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+  function downloadActionsSummary() {
+    const today = new Date().toISOString().slice(0, 10);
+    const openTasks = allTasks.filter((t) => !store.isTaskDone(t.id));
+    const finishedTasks = allTasks.filter((t) => store.isTaskDone(t.id));
+    const lines = [
+      `OpvangRadar NL — Actiepuntenoverzicht (${state.target})`,
+      `Datum: ${today}`,
+      `Voortgang: ${doneCount} van ${totalCount} afgerond (${pct}%)`,
+      '',
+      'OPENSTAANDE ACTIEPUNTEN:',
+      ...(openTasks.length
+        ? openTasks.map((t) => `- [ ] ${t.title}${t.isCustom ? ' (Eigen actiepunt)' : ''}`)
+        : ['- Geen openstaande actiepunten.']),
+      '',
+      'AFGERONDE ACTIEPUNTEN:',
+      ...(finishedTasks.length
+        ? finishedTasks.map((t) => `- [x] ${t.title}${t.isCustom ? ' (Eigen actiepunt)' : ''}`)
+        : ['- Nog geen actiepunten afgerond.']),
+      '',
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `opvangradar-actiepunten-${String(state.target).toLowerCase()}-${today}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  const summaryBar = el('div', { className: 'actions-summary-bar' }, [
+    el('div', { className: 'actions-progress-wrap' }, [
+      el('div', { className: 'actions-progress-label' }, [
+        `Voortgang (${state.target}): ${doneCount} van ${totalCount} afgerond (${pct}%)`,
+      ]),
+      el('progress', {
+        className: 'actions-progress',
+        value: String(doneCount),
+        max: String(Math.max(1, totalCount)),
+        'aria-label': `Voortgang actiepunten voor ${state.target}`,
+      }),
+    ]),
+    el(
+      'button',
+      {
+        type: 'button',
+        className: 'btn-secondary',
+        on: { click: downloadActionsSummary },
+      },
+      ['Exporteer overzicht (.txt)']
+    ),
+  ]);
+
   const panelChildren = [
     el('h2', {}, ['Mijn actiepunten']),
     el('p', { className: 'quiet' }, [
@@ -137,6 +199,7 @@ export function renderActionsView({ store, actions }) {
     el('div', { className: 'status-banner', role: 'note' }, [
       'Privacy: voer geen persoonsgegevens van kinderen, ouders of medewerkers in. Afvinken en eigen actiepunten blijven uitsluitend lokaal in deze browser.',
     ]),
+    summaryBar,
     formEl,
   ];
 

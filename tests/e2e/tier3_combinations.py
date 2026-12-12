@@ -166,6 +166,7 @@ def _t3_04_editorial_approve_and_export(ctx: RunContext) -> None:
     draft_card = get_article_cards(page).filter(has_text=seeded_title).first
     expect(draft_card).to_be_visible()
     draft_card.get_by_role("button", name=re.compile(r"goedkeur|publiceer", re.I)).first.click()
+    expect(draft_card).not_to_be_visible()
 
     overlay = read_local_storage(page, "or_editorial_overlay")
     assert isinstance(overlay, dict) and any(

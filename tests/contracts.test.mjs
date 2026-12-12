@@ -169,13 +169,13 @@ describe('Unified Article & Task Data Contracts', () => {
     const articles = JSON.parse(raw);
 
     assert.ok(Array.isArray(articles));
-    assert.equal(articles.length, 7);
+    assert.ok(articles.length >= 7);
 
-    const expectedIds = ['toeslag', 'financiering', 'inspectie', 'gastouder', 'taal', 'bkr', 'prk'];
-    assert.deepEqual(
-      articles.map((a) => a.id),
-      expectedIds
-    );
+    const expectedBaselineIds = ['toeslag', 'financiering', 'inspectie', 'gastouder', 'taal', 'bkr', 'prk'];
+    const actualIds = new Set(articles.map((a) => a.id));
+    for (const id of expectedBaselineIds) {
+      assert.ok(actualIds.has(id), `Missing baseline Pilot 0.1 article: ${id}`);
+    }
 
     const sourceIds = new Set();
     for (const article of articles) {
@@ -374,7 +374,7 @@ describe('URL Sanitization & Schema Validators', () => {
 describe('StaticJsonRepository', () => {
   const dataDir = path.join(ROOT_DIR, 'data');
 
-  it('loads all 7 published articles and 7 default tasks from data/', async () => {
+  it('loads all published articles and matching default tasks from data/', async () => {
     const repo = new StaticJsonRepository({
       basePath: './data',
       fetchImpl: createFileFetch(dataDir),
@@ -384,9 +384,9 @@ describe('StaticJsonRepository', () => {
     const articles = await repo.getPublishedArticles();
     const tasks = await repo.getDefaultTasks();
 
-    assert.equal(articles.length, 7);
-    assert.equal(tasks.length, 7);
-    assert.equal(articles[0].id, 'toeslag');
+    assert.ok(articles.length >= 7);
+    assert.ok(tasks.length >= 7 && tasks.length <= articles.length);
+    assert.ok(articles.some((a) => a.id === 'toeslag'));
   });
 
   it('filters out articles with javascript:, data:, or http: URLs without crashing', async () => {
@@ -462,6 +462,8 @@ describe('StaticJsonRepository', () => {
     });
     assert.deepEqual(await emptyRepo.getDraftArticles(), []);
 
+    const baseCount = (await emptyRepo.getPublishedArticles()).length;
+
     const draft1 = makeSampleDraft({ id: 'draft-1' });
     const draft2 = makeSampleDraft({ id: 'draft-2', sourceId: 'tweedekamer:2026Z99998' });
     const storage = createMemoryStorage();
@@ -484,12 +486,12 @@ describe('StaticJsonRepository', () => {
 
     assert.deepEqual(await repo.getDraftArticles(), []);
     const published = await repo.getPublishedArticles();
-    assert.equal(published.length, 8);
+    assert.equal(published.length, baseCount + 1);
     assert.ok(published.some((a) => a.id === 'draft-1' && a.editorialStatus === 'published'));
 
     const exportedJson = await repo.exportPublishedJson();
     const parsedExport = JSON.parse(exportedJson);
-    assert.equal(parsedExport.length, 8);
+    assert.equal(parsedExport.length, baseCount + 1);
     assert.ok(storage.getItem(STORAGE_KEYS.editorialOverlay));
   });
 
@@ -499,11 +501,12 @@ describe('StaticJsonRepository', () => {
       fetchImpl: createFileFetch(dataDir, { 'draft-queue.json': [draft] }),
       storage: createThrowingStorage(),
     });
+    const baseCount = (await throwingRepo.getPublishedArticles()).length;
 
     const approved = await throwingRepo.approveDraft('draft-fallback');
     assert.ok(approved);
     assert.equal((await throwingRepo.getDraftArticles()).length, 0);
-    assert.equal((await throwingRepo.getPublishedArticles()).length, 8);
+    assert.equal((await throwingRepo.getPublishedArticles()).length, baseCount + 1);
 
     const corruptStorage = createMemoryStorage();
     corruptStorage.setItem(STORAGE_KEYS.editorialOverlay, '{not-valid-json');
@@ -511,7 +514,7 @@ describe('StaticJsonRepository', () => {
       fetchImpl: createFileFetch(dataDir),
       storage: corruptStorage,
     });
-    assert.equal((await corruptRepo.getPublishedArticles()).length, 7);
+    assert.equal((await corruptRepo.getPublishedArticles()).length, baseCount);
   });
 
   it('preserves approveDraft and rejectDraft in memory when storage.setItem throws QuotaExceededError while getItem succeeds', async () => {
@@ -531,6 +534,7 @@ describe('StaticJsonRepository', () => {
       fetchImpl: createFileFetch(dataDir, { 'draft-queue.json': [draft1, draft2] }),
       storage: quotaStorageNull,
     });
+    const baseCount = (await repoNull.getPublishedArticles()).length;
 
     const approved = await repoNull.approveDraft('quota-draft-1');
     assert.ok(approved);
@@ -541,7 +545,7 @@ describe('StaticJsonRepository', () => {
 
     const publishedAfter = await repoNull.getPublishedArticles();
     const draftsAfter = await repoNull.getDraftArticles();
-    assert.equal(publishedAfter.length, 8);
+    assert.equal(publishedAfter.length, baseCount + 1);
     assert.ok(publishedAfter.some((a) => a.id === 'quota-draft-1' && a.editorialStatus === 'published'));
     assert.deepEqual(draftsAfter, []);
 
@@ -561,7 +565,7 @@ describe('StaticJsonRepository', () => {
 
     assert.ok(await repoStale.approveDraft('quota-draft-1'));
     assert.equal(await repoStale.rejectDraft('quota-draft-2'), true);
-    assert.equal((await repoStale.getPublishedArticles()).length, 8);
+    assert.equal((await repoStale.getPublishedArticles()).length, baseCount + 1);
     assert.deepEqual(await repoStale.getDraftArticles(), []);
   });
 

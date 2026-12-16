@@ -195,8 +195,16 @@ def get_article_cards(page: Page) -> Locator:
     return page.locator("main article")
 
 
+def _ensure_controls_open(page: Page) -> None:
+    """Open the collapsible search & filter panel if currently collapsed."""
+    toggle = page.locator("button.search-toggle-btn")
+    if toggle.count() > 0 and toggle.first.get_attribute("aria-expanded") == "false":
+        toggle.first.click()
+
+
 def get_search_input(page: Page) -> Locator:
     """Locate the accessible search input on the Nieuws view."""
+    _ensure_controls_open(page)
     searchbox = page.get_by_role("searchbox", name=re.compile(r"zoek", re.I))
     if searchbox.count() > 0:
         return searchbox.first
@@ -210,6 +218,7 @@ def get_search_input(page: Page) -> Locator:
 
 def get_category_select(page: Page) -> Locator:
     """Locate the Category <select> by accessible label."""
+    _ensure_controls_open(page)
     sel = page.get_by_label(re.compile(r"categorie", re.I))
     assert sel.count() > 0, "Category <select> with accessible label matching /categorie/i not found"
     return sel.first
@@ -217,6 +226,7 @@ def get_category_select(page: Page) -> Locator:
 
 def get_legal_status_select(page: Page) -> Locator:
     """Locate the Legal Status <select> by accessible label."""
+    _ensure_controls_open(page)
     sel = page.get_by_label(re.compile(r"juridische status|status", re.I))
     assert sel.count() > 0, (
         "Legal status <select> with accessible label matching /juridische status|status/i not found"

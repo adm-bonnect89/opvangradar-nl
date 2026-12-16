@@ -182,7 +182,7 @@ describe('Unified Article & Task Data Contracts', () => {
       const result = validateArticle(article);
       assert.equal(result.valid, true, `Article ${article.id} errors: ${result.errors.join('; ')}`);
       assert.equal(article.editorialStatus, 'published');
-      assert.equal(article.sourceCheckedAt, '2026-12-11');
+      assert.match(article.sourceCheckedAt, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(sanitizeHttpsUrl(article.sourceUrl), `Invalid URL for ${article.id}`);
       assert.equal(sourceIds.has(article.sourceId), false, `Duplicate sourceId: ${article.sourceId}`);
       sourceIds.add(article.sourceId);

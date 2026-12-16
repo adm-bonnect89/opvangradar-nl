@@ -303,15 +303,22 @@ export function renderNewsView({ store, actions }) {
   syncClearButton();
   renderResults();
 
-  container.appendChild(
-    renderAudienceFilterBar({
-      currentTarget: state.target,
-      onSelectTarget: (targetName) => actions.setTarget(targetName),
-    })
+  let controlsOpen = Boolean(
+    state.query ||
+      state.category !== 'Alles' ||
+      state.legalStatusCode !== 'Alles' ||
+      state.onlyMajorChanges
   );
 
-  container.appendChild(
-    el('section', { className: 'controls-panel', 'aria-label': 'Zoeken en filteren' }, [
+  const controlsPanel = el(
+    'section',
+    {
+      id: 'news-controls-panel',
+      className: 'controls-panel',
+      'aria-label': 'Zoeken en filteren',
+      hidden: !controlsOpen,
+    },
+    [
       el('div', { className: 'control-field control-field-full' }, [
         el('label', { className: 'control-label', htmlFor: 'news-search' }, ['Zoek in nieuwsberichten']),
         el('div', { className: 'search-row' }, [searchInput, clearSlotEl]),
@@ -325,8 +332,42 @@ export function renderNewsView({ store, actions }) {
         legalStatusSelect,
       ]),
       el('div', { className: 'controls-footer' }, [majorToggleBtn]),
+    ]
+  );
+
+  const searchToggleBtn = el(
+    'button',
+    {
+      type: 'button',
+      className: 'search-toggle-btn',
+      'aria-expanded': controlsOpen ? 'true' : 'false',
+      'aria-controls': 'news-controls-panel',
+      'aria-label': 'Zoeken en filteren',
+      on: {
+        click: () => {
+          controlsOpen = !controlsOpen;
+          controlsPanel.hidden = !controlsOpen;
+          searchToggleBtn.setAttribute('aria-expanded', controlsOpen ? 'true' : 'false');
+          if (controlsOpen) {
+            searchInput.focus();
+          }
+        },
+      },
+    },
+    ['🔍 Zoeken']
+  );
+
+  container.appendChild(
+    el('div', { className: 'news-toolbar' }, [
+      renderAudienceFilterBar({
+        currentTarget: state.target,
+        onSelectTarget: (targetName) => actions.setTarget(targetName),
+      }),
+      searchToggleBtn,
     ])
   );
+
+  container.appendChild(controlsPanel);
 
   container.appendChild(
     el('div', { className: 'section-head' }, [

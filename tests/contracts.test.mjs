@@ -628,6 +628,87 @@ describe('SupabaseRepository P2 Stub & Zero-Secret Hygiene', () => {
     assert.equal(/\.supabase\.co/i.test(sourceCode), false, 'Must not contain live Supabase URLs');
     assert.equal(/sbp_|service_role/i.test(sourceCode), false, 'Must not contain service role keys');
   });
+
+  it('maps PostgREST rows to canonical Article/Task/SourceStatus contracts when configured with mock fetchImpl', async () => {
+    const calls = [];
+    const sampleRow = {
+      id: 'supa-1',
+      source_id: 'rijksoverheid:supa-1',
+      title: 'Supabase testbericht kinderopvang',
+      published_at: '2026-12-17',
+      effective_date: '2027-01-01',
+      effective_label: '1 januari 2027',
+      legal_status: 'Overheidsinformatie',
+      legal_status_code: 'government_info',
+      category: 'Kwaliteit',
+      targets: ['BSO', 'KDV'],
+      is_major_change: false,
+      reading_time_minutes: 2,
+      what_changed: 'Testwijziging.',
+      summary: 'Samenvatting.',
+      action: 'Controleer beleid.',
+      source_name: 'Rijksoverheid',
+      source_domain: 'rijksoverheid.nl',
+      source_url: 'https://www.rijksoverheid.nl/onderwerpen/kinderopvang',
+      source_checked_at: '2026-12-17',
+      editorial_status: 'published',
+    };
+
+    const mockFetch = async (url, init = {}) => {
+      calls.push({ url, method: init.method || 'GET' });
+      const u = String(url);
+      if (u.includes('/rest/v1/articles?editorial_status=eq.published')) {
+        return { ok: true, status: 200, async json() { return [sampleRow]; } };
+      }
+      if (u.includes('/rest/v1/articles?editorial_status=eq.concept')) {
+        return { ok: true, status: 200, async json() { return [{ ...sampleRow, id: 'supa-draft', editorial_status: 'concept' }]; } };
+      }
+      if (u.includes('/rest/v1/action_templates')) {
+        return { ok: true, status: 200, async json() { return [{ id: 't1', template_text: 'Controleer', targets: ['BSO'] }]; } };
+      }
+      if (u.includes('/rest/v1/sources')) {
+        return { ok: true, status: 200, async json() { return [{ id: 'rijksoverheid', name: 'Rijksoverheid', domain: 'rijksoverheid.nl', homepage_url: 'https://www.rijksoverheid.nl/', mode: 'automated' }]; } };
+      }
+      if (u.includes('/rest/v1/source_fetch_logs')) {
+        return { ok: true, status: 200, async json() { return [{ source_id: 'rijksoverheid', status: 'ok', checked_at: '2026-12-17T12:00:00Z', http_status: 200, items_fetched: 1, items_queued_as_concept: 1, error_message: null }]; } };
+      }
+      if (u.includes('/rest/v1/articles?id=eq.supa-draft')) {
+        return { ok: true, status: 200, async json() { return [{ ...sampleRow, id: 'supa-draft', editorial_status: 'published' }]; } };
+      }
+      if (u.includes('/rest/v1/editorial_reviews')) {
+        return { ok: true, status: 204, async json() { return null; } };
+      }
+      return { ok: false, status: 404, async json() { return {}; } };
+    };
+
+    const repo = new SupabaseRepository({
+      supabaseUrl: 'https://example.invalid',
+      anonKey: 'anon-placeholder-key',
+      accessToken: 'editor-placeholder-token',
+      fetchImpl: mockFetch,
+    });
+    assert.equal(repo.isConfigured(), true);
+
+    const published = await repo.getPublishedArticles();
+    assert.equal(published.length, 1);
+    assert.equal(published[0].sourceId, 'rijksoverheid:supa-1');
+
+    const drafts = await repo.getDraftArticles();
+    assert.equal(drafts.length, 1);
+    assert.equal(drafts[0].editorialStatus, 'concept');
+
+    const tasks = await repo.getDefaultTasks();
+    assert.equal(tasks.length, 1);
+
+    const status = await repo.getSourceStatus();
+    assert.equal(status.sources.length, 1);
+    assert.equal(status.sources[0].status, 'ok');
+
+    const approved = await repo.approveDraft('supa-draft');
+    assert.equal(approved?.editorialStatus, 'published');
+    assert.ok(calls.some((c) => c.method === 'PATCH'));
+    assert.ok(calls.some((c) => c.method === 'POST' && c.url.includes('editorial_reviews')));
+  });
 });
 
 describe('Infrastructure Contracts (package.json, netlify.toml, supabase/schema.sql)', () => {

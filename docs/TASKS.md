@@ -37,10 +37,10 @@
 ## 2. Backlog voor Fase 2 (P2 — bewust uitgesteld)
 
 - [ ] **P2-01**: Supabase-project aanmaken (na goedkeuring) en `supabase/schema.sql` uitrollen.
-- [ ] **P2-02**: `SupabaseRepository` implementeren met publieke anon-key (`editorial_status = 'published'`) en editor-authenticatie zonder PII van kinderen/ouders.
+- [x] **P2-02 (codeklaar)**: `SupabaseRepository` geïmplementeerd als zero-dependency PostgREST-adapter (`src/repositories/supabaseRepository.js`, zonder secrets; wacht op P2-01 om te activeren).
 - [ ] **P2-03**: Gebruikersaccounts en rolgebaseerde toegang voor redactie & aangesloten kinderopvangorganisaties.
 - [ ] **P2-04**: Organisatiedashboards (meerdere locaties, gedeelde team-actiepunten).
 - [ ] **P2-05**: Web Push-meldingen voor vastgestelde wijzigingen per opvangtype.
 - [ ] **P2-06**: Abonnementen / commerciële inrichting (alleen na afronding pilot en expliciete productkeuze).
-- [ ] **P2-07**: Geautomatiseerde redactionele workflow (eventueel periodieke GitHub Action voor `npm run ingest` + PR naar `data/draft-queue.json`, met behoud van menselijke eindgoedkeuring).
-- [ ] **P2-08**: Handmatige inhoudelijke beoordeling van de 36 conceptberichten in `Redactie` en periodieke controle van `toeslagen.nl` en `duo.nl`.
+- [x] **P2-07 (codeklaar)**: Geautomatiseerde dagelijkse bronimport via GitHub Actions (`.github/workflows/ingest-sources.yml` -> uitsluitend `concept`-wachtrij, nooit auto-publicatie).
+- [ ] **P2-08**: Handmatige inhoudelijke beoordeling van de 46 conceptberichten in `Redactie` en periodieke controle van `toeslagen.nl` en `duo.nl`.

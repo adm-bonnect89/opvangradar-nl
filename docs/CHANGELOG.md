@@ -1,6 +1,15 @@
 # Changelog — OpvangRadar NL
 
-Alle opmerkelijke wijzigingen van Pilot v0.1 naar Pilot v1.0 worden hier vastgelegd.
+Alle opmerkelijke wijzigingen van Pilot v0.1 naar Pilot v1.0 en de voorbereiding op Fase 2 (P2) worden hier vastgelegd.
+
+---
+
+## [1.1.0-p2-prep] — 17 december 2026
+
+### Toegevoegd / Bijgewerkt
+- **Live bronimport bijgewerkt (`npm run ingest`)**: 10 nieuwe geverifieerde overheidsberichten opgehaald (totaal **46** conceptberichten in `data/draft-queue.json`, waarvan 5 Officiële Bekendmakingen, 4 Tweede Kamer, 1 Rijksoverheid; 8/10 bronnen HTTP 200 en 2/10 `manual_only`).
+- **P2-07 Geplande bronimport**: `.github/workflows/ingest-sources.yml` toegevoegd voor automatische dagelijkse `npm run ingest` (schrijft uitsluitend naar de `concept`-wachtrij).
+- **P2-02 `SupabaseRepository` PostgREST-adapter**: zero-dependency REST-koppeling in `src/repositories/supabaseRepository.js` gereedgemaakt voor `supabase/schema.sql` (0 secrets, gooit veilig `not configured` zolang niet geactiveerd), met unit-testdekking (`48/48` Node-tests geslaagd).
 
 ---
 

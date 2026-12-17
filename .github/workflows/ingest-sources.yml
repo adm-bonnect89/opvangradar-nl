@@ -1,0 +1,40 @@
+name: Scheduled Official Source Ingest
+
+on:
+  schedule:
+    # Dagelijks om 06:00 UTC (07:00 CET / 08:00 CEST)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run 10-step official source ingest (concept-only)
+        run: |
+          npm run ingest
+          npm run test:contracts
+          npm run build
+
+      - name: Commit updated draft-queue and source-status if changed
+        run: |
+          if git diff --quiet data/draft-queue.json data/source-status.json; then
+            echo "Geen wijzigingen in conceptwachtrij of bronstatus."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/draft-queue.json data/source-status.json
+          git commit -m "chore(ingest): update concept drafts and source status"
+          git push

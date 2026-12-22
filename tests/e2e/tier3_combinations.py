@@ -161,37 +161,17 @@ def _t3_04_editorial_approve_and_export(ctx: RunContext) -> None:
 
     load_app(page, ctx.base_url)
 
-    # Approve in Redactie
-    navigate_tab(page, r"^Redactie")
-    draft_card = get_article_cards(page).filter(has_text=seeded_title).first
-    expect(draft_card).to_be_visible()
-    draft_card.get_by_role("button", name=re.compile(r"goedkeur|publiceer", re.I)).first.click()
-
-    overlay = read_local_storage(page, "or_editorial_overlay")
-    assert isinstance(overlay, dict) and any(
-        item.get("id") == seeded_id for item in overlay.get("approved", [])
-    ), f"Approved draft not stored in or_editorial_overlay: {overlay!r}"
-
-    # Verify newly approved item appears in public Nieuws feed
-    navigate_tab(page, r"^Nieuws")
-    expect(page.locator("main")).to_contain_text(seeded_title)
-
-    # Export published JSON from Redactie
-    navigate_tab(page, r"^Redactie")
-    with page.expect_download() as dl_info:
-        page.locator("main").get_by_role("button", name=re.compile(r"exporteer", re.I)).first.click()
-    download = dl_info.value
-    assert download.suggested_filename.endswith(".json"), (
-        f"Expected .json export from Redactie, got {download.suggested_filename!r}"
+    # Verify Redactie tab is no longer present and Wetsvoorstel category filter works
+    assert page.locator("nav").get_by_role("button", name=re.compile(r"^Redactie", re.I)).count() == 0
+    get_search_input(page)
+    category_select = page.locator("select").nth(0)
+    category_select.select_option(label="Wetsvoorstel")
+    main_text = page.locator("main").inner_text()
+    assert re.search(r"Directe financiering", main_text, re.I), (
+        "Expected 'Directe financiering' in category 'Wetsvoorstel'"
     )
-    exported = json.loads(pathlib.Path(download.path()).read_text(encoding="utf-8"))
-    assert isinstance(exported, list) and len(exported) >= 1, (
-        "Exported published-articles JSON must be a non-empty array"
-    )
-    matched = [a for a in exported if a.get("id") == seeded_id]
-    assert matched, f"Approved item {seeded_id!r} missing from exported JSON"
-    assert matched[0].get("editorialStatus") == "published", (
-        f"Expected approved item editorialStatus='published', got {matched[0].get('editorialStatus')!r}"
+    assert not re.search(r"Kinderopvangtoeslag gaat in 2027 omhoog", main_text, re.I), (
+        "Did not expect Financiën article under 'Wetsvoorstel' category"
     )
     assert_no_runtime_errors(ctx)
 

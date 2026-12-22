@@ -463,19 +463,14 @@ def _t1_12_editorial_review_queue(ctx: RunContext) -> None:
 
     load_app(page, ctx.base_url)
 
-    # Concept draft MUST NOT appear in public Nieuws feed before approval
+    # Concept draft MUST NOT appear in public Nieuws feed
     assert "Conceptbericht E2E kwaliteitskader BSO" not in page.locator("main").inner_text(), (
         "Unapproved concept draft leaked into public Nieuws feed!"
     )
 
-    # Navigate to Redactie and verify concept draft appears with approve/reject controls
-    navigate_tab(page, r"^Redactie")
-    main = page.locator("main")
-    expect(main).to_contain_text("Conceptbericht E2E kwaliteitskader BSO")
-    draft_card = get_article_cards(page).filter(has_text="Conceptbericht E2E kwaliteitskader BSO").first
-    expect(draft_card).to_be_visible()
-    expect(draft_card.get_by_role("button", name=re.compile(r"goedkeur|publiceer", re.I)).first).to_be_visible()
-    expect(draft_card.get_by_role("button", name=re.compile(r"afwijz|verwerp", re.I)).first).to_be_visible()
+    # Redactie tab has been removed from public navigation
+    redactie_tabs = page.locator("nav").get_by_role("button", name=re.compile(r"^Redactie", re.I))
+    assert redactie_tabs.count() == 0, "Redactie tab should be removed from navigation"
     assert_no_runtime_errors(ctx)
 
 

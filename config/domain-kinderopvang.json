@@ -68,6 +68,19 @@
       ]
     },
     {
+      "id": "Wetsvoorstel",
+      "label": "Wetsvoorstel",
+      "description": "Nieuwe wetsvoorstellen, Kamerbrieven en moties die nog door de Tweede of Eerste Kamer worden behandeld.",
+      "keywords": [
+        "wetsvoorstel",
+        "kamerstuk",
+        "motie",
+        "amendement",
+        "advies raad van state",
+        "internetconsultatie"
+      ]
+    },
+    {
       "id": "Medewerkers",
       "label": "Medewerkers",
       "description": "Nieuws voor pedagogisch medewerkers en gastouders: CAO, loon, roosters, werkdruk en scholing.",
@@ -341,6 +354,7 @@
     "byCategory": {
       "Ouders": "Leg kort aan ouders of de oudercommissie uit wat dit voor hen betekent (bijvoorbeeld voor kosten, toeslag of opvangtijden).",
       "Medewerkers": "Bespreek dit met het team op de groep en controleer of roosters, CAO-afspraken of scholing aangepast moeten worden.",
+      "Wetsvoorstel": "Volg de behandeling in de Tweede en Eerste Kamer. Pas beleid of tarieven nog niet aan zolang het een voorstel is.",
       "Wetgeving": "Controleer welke onderdelen van de regeling voor uw opvangsoort gelden en noteer relevante data in de jaarplanning.",
       "Financiën": "Controleer de gevolgen voor tarieven, begroting en oudercommunicatie en informeer ouders tijdig over wijzigingen.",
       "Personeel": "Controleer roosters, diploma- en taaleisen en bespreek mogelijke gevolgen met leidinggevenden en HR.",

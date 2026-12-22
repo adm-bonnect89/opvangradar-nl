@@ -78,32 +78,6 @@
     "editorialStatus": "concept"
   },
   {
-    "id": "bk-https-kinderopvang-nl-p-17259",
-    "sourceId": "bk:https-kinderopvang-nl-p-17259",
-    "title": "BK in het nieuws: volop aandacht voor het nieuwe financieringsstelsel",
-    "publishedAt": "2026-12-21",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Branchenieuws",
-    "legalStatusCode": "sector_news",
-    "category": "Financiën",
-    "targets": [
-      "BSO",
-      "KDV",
-      "Gastouders"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Het bericht BK in het nieuws: volop aandacht voor het nieuwe financieringsstelsel verscheen eerst op Brancheorganisatie Kinderopvang .",
-    "summary": "Het bericht BK in het nieuws: volop aandacht voor het nieuwe financieringsstelsel verscheen eerst op Brancheorganisatie Kinderopvang .",
-    "action": "Controleer de gevolgen voor tarieven, begroting en oudercommunicatie en informeer ouders tijdig over wijzigingen.",
-    "sourceName": "Brancheorganisatie Kinderopvang (BK)",
-    "sourceDomain": "kinderopvang.nl",
-    "sourceUrl": "https://kinderopvang.nl/nieuws/bk-in-het-nieuws-volop-aandacht-voor-het-nieuwe-financieringsstelsel/",
-    "sourceCheckedAt": "2026-12-22",
-    "editorialStatus": "concept"
-  },
-  {
     "id": "bk-https-kinderopvang-nl-p-17282",
     "sourceId": "bk:https-kinderopvang-nl-p-17282",
     "title": "Maak je eigen Duurzaamheidsverslag Kinderopvang",
@@ -360,56 +334,6 @@
     "editorialStatus": "concept"
   },
   {
-    "id": "bmk-https-www-maatschappelijkekinderopvang-nl-p-23491",
-    "sourceId": "bmk:https-www-maatschappelijkekinderopvang-nl-p-23491",
-    "title": "Nieuwsupdate Rijksoverheid Kinderopvang",
-    "publishedAt": "2026-12-17",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Overheidsinformatie",
-    "legalStatusCode": "government_info",
-    "category": "Veiligheid",
-    "targets": [
-      "BSO"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "De Rijksoverheid heeft op 17 december een nieuwe editie van de nieuwsbrief Kinderopvang gepubliceerd.",
-    "summary": "De Rijksoverheid heeft op 17 december een nieuwe editie van de nieuwsbrief Kinderopvang gepubliceerd. Deze editie bevat nieuws over de volgende onderwerpen: Belangrijk: houd gegevens in het Personenregister Kinderopvang actueel Wijzigingen voorschoolse educatie in 2027 Nu gepubliceerd: handreiking voor de voorbereiding op een noodsituatie Gratis bijscholing en webinar Eerste 1000 dagen Regeldruk, veiligheid en toezicht [...] Het bericht Nieuwsupdate Rijksoverheid Kinderopvang verscheen eerst op BMK .",
-    "action": "Controleer of PRK-koppelingen, VOG's en het veiligheids- en gezondheidsbeleid volledig actueel zijn.",
-    "sourceName": "Branchevereniging Maatschappelijke Kinderopvang (BMK)",
-    "sourceDomain": "maatschappelijkekinderopvang.nl",
-    "sourceUrl": "https://www.maatschappelijkekinderopvang.nl/nieuws/nieuwsupdate-rijksoverheid-kinderopvang-4/",
-    "sourceCheckedAt": "2026-12-22",
-    "editorialStatus": "concept"
-  },
-  {
-    "id": "bmk-https-www-maatschappelijkekinderopvang-nl-p-23464",
-    "sourceId": "bmk:https-www-maatschappelijkekinderopvang-nl-p-23464",
-    "title": "BMK steunt wetsvoorstel voor rechtstreekse financiering kinderopvang",
-    "publishedAt": "2026-12-16",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Wetsvoorstel",
-    "legalStatusCode": "bill",
-    "category": "Financiën",
-    "targets": [
-      "BSO",
-      "KDV",
-      "Gastouders"
-    ],
-    "isMajorChange": true,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Nieuwe financieringsvoorstel kinderopvang naar de Tweede Kamer De Branchevereniging Maatschappelijke Kinderopvang (BMK) staat op hoofdlijnen positief tegenover het wetsvoorstel dat naar de Tweede Kamer gaat.",
-    "summary": "Nieuwe financieringsvoorstel kinderopvang naar de Tweede Kamer De Branchevereniging Maatschappelijke Kinderopvang (BMK) staat op hoofdlijnen positief tegenover het wetsvoorstel dat naar de Tweede Kamer gaat. BMK steunt de keuze om de kinderopvangtoeslag te vervangen door rechtstreekse financiering. Daarmee verdwijnt een belangrijke bron van onzekerheid en terugvorderingen voor ouders. Na jaren van voorbereiding en uitstel geeft [...] Het bericht BMK steunt wetsvoorstel voor rechtstreekse financiering kinderopvang…",
-    "action": "Volg de verdere behandeling in de Tweede en Eerste Kamer; wijzig uw beleid pas na definitieve vaststelling.",
-    "sourceName": "Branchevereniging Maatschappelijke Kinderopvang (BMK)",
-    "sourceDomain": "maatschappelijkekinderopvang.nl",
-    "sourceUrl": "https://www.maatschappelijkekinderopvang.nl/nieuws/nieuwe-wetgeving-naar-tweede-kamer/",
-    "sourceCheckedAt": "2026-12-22",
-    "editorialStatus": "concept"
-  },
-  {
     "id": "tweedekamer-2026z28802",
     "sourceId": "tweedekamer:2026z28802",
     "title": "Brief regering: Beantwoording vragen commissie over voortgang nieuw financieringsstelsel voor kinderopvang (Kamerstuk 31322-593)",
@@ -566,54 +490,6 @@
     "editorialStatus": "concept"
   },
   {
-    "id": "kennisnetwerkgastouderopvang-https-www-kennisnetwerkgastouderopvang-nl-p",
-    "sourceId": "kennisnetwerkgastouderopvang:https-www-kennisnetwerkgastouderopvang-nl-p-10584",
-    "title": "Nieuwe financiering gastouderopvang: van wetgeving naar praktijk",
-    "publishedAt": "2026-12-09",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Branchenieuws",
-    "legalStatusCode": "sector_news",
-    "category": "Financiën",
-    "targets": [
-      "Gastouders"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Bij de uitwerking van het nieuwe financieringsstelsel voor de kinderopvang wordt specifiek aandacht besteed aan de dagelijkse praktijk van gastouders en gastouderbureaus.",
-    "summary": "Bij de uitwerking van het nieuwe financieringsstelsel voor de kinderopvang wordt specifiek aandacht besteed aan de dagelijkse praktijk van gastouders en gastouderbureaus. Uit een publicatie van Dienst Toeslagen van 1 december 2026 blijkt dat onder meer flexibiliteit, de verwerking van opvanguren, aanwezigheidsregistratie en administratieve lasten belangrijke aandachtspunten zijn. Op 3 november organiseerden het ministerie van […] Het bericht Nieuwe financiering gastouderopvang: van wetgeving naar praktijk…",
-    "action": "Controleer de gevolgen voor tarieven, begroting en oudercommunicatie en informeer ouders tijdig over wijzigingen.",
-    "sourceName": "KennisNetwerk GastouderOpvang",
-    "sourceDomain": "kennisnetwerkgastouderopvang.nl",
-    "sourceUrl": "https://www.kennisnetwerkgastouderopvang.nl/nieuwe-financiering-gastouderopvang-van-wetgeving-naar-praktijk/",
-    "sourceCheckedAt": "2026-12-22",
-    "editorialStatus": "concept"
-  },
-  {
-    "id": "kennisnetwerkgastouderopvang-https-www-kennisnetwerkgastouderopvang-nl-p",
-    "sourceId": "kennisnetwerkgastouderopvang:https-www-kennisnetwerkgastouderopvang-nl-p-10582",
-    "title": "Tweede Kamerlid vraagt om versterking van de gastouderopvang",
-    "publishedAt": "2026-12-08",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Wetsvoorstel",
-    "legalStatusCode": "bill",
-    "category": "Financiën",
-    "targets": [
-      "Gastouders"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Welke maatregelen zijn nodig om gastouderopvang aantrekkelijk, toegankelijk en beschikbaar te houden?",
-    "summary": "Welke maatregelen zijn nodig om gastouderopvang aantrekkelijk, toegankelijk en beschikbaar te houden? Tijdens de begrotingsbehandeling van het ministerie van Sociale Zaken en Werkgelegenheid heeft Tweede Kamerlid Elles van Ark (CDA) op 3 december 2026 een motie ingediend waarin zij expliciet aandacht vraagt voor de versterking van de gastouderopvang. Daarbij worden de kostenstructuur, regeldruk en administratieve […] Het bericht Tweede Kamerlid vraagt om versterking van de gastouderopvang verscheen eerst op…",
-    "action": "Volg de verdere behandeling in de Tweede en Eerste Kamer; wijzig uw beleid pas na definitieve vaststelling.",
-    "sourceName": "KennisNetwerk GastouderOpvang",
-    "sourceDomain": "kennisnetwerkgastouderopvang.nl",
-    "sourceUrl": "https://www.kennisnetwerkgastouderopvang.nl/tweede-kamerlid-vraagt-om-versterking-van-de-gastouderopvang/",
-    "sourceCheckedAt": "2026-12-22",
-    "editorialStatus": "concept"
-  },
-  {
     "id": "tweedekamer-2026z27837",
     "sourceId": "tweedekamer:2026z27837",
     "title": "Brief regering: Voortgang Verzamelwet SZW 2027 en appreciatie amendement van de leden Biekman en Van Ark over een verruiming van art. 1.13 Wet kinderopvang per 1 januari 2027 (Kamerstuk 37042-12)",
@@ -744,30 +620,6 @@
     "editorialStatus": "concept"
   },
   {
-    "id": "kennisnetwerkgastouderopvang-https-www-kennisnetwerkgastouderopvang-nl-p",
-    "sourceId": "kennisnetwerkgastouderopvang:https-www-kennisnetwerkgastouderopvang-nl-p-10580",
-    "title": "Regeldruk en toezicht in de kinderopvang: wat zijn de plannen?",
-    "publishedAt": "2026-12-01",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Branchenieuws",
-    "legalStatusCode": "sector_news",
-    "category": "Toezicht",
-    "targets": [
-      "Gastouders"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Een jaar geleden kondigde het ministerie van Sociale Zaken en Werkgelegenheid verschillende maatregelen aan om de regeldruk in de kinderopvang te verminderen.",
-    "summary": "Een jaar geleden kondigde het ministerie van Sociale Zaken en Werkgelegenheid verschillende maatregelen aan om de regeldruk in de kinderopvang te verminderen. Op 26 november 2026 informeerde minister Aartsen de Tweede Kamer over de voortgang. Naast het verminderen van regeldruk besteedt de minister aandacht aan veiligheid en de verdere ontwikkeling van toezicht en handhaving. Uit […] Het bericht Regeldruk en toezicht in de kinderopvang: wat zijn de plannen? verscheen eerst op KennisNetwerk GastouderOpvang .",
-    "action": "Vergelijk uw actuele beleid en locatiedossiers met het geldende GGD-toetsingskader vóór de volgende inspectie.",
-    "sourceName": "KennisNetwerk GastouderOpvang",
-    "sourceDomain": "kennisnetwerkgastouderopvang.nl",
-    "sourceUrl": "https://www.kennisnetwerkgastouderopvang.nl/regeldruk-en-toezicht-in-de-kinderopvang-wat-zijn-de-plannen/",
-    "sourceCheckedAt": "2026-12-22",
-    "editorialStatus": "concept"
-  },
-  {
     "id": "officielebekendmakingen-kst-1285651",
     "sourceId": "officielebekendmakingen:kst-1285651",
     "title": "Kabinetsreactie op periodieke rapportage kinderopvang",
@@ -817,80 +669,6 @@
     "sourceDomain": "tweedekamer.nl",
     "sourceUrl": "https://www.tweedekamer.nl/zoeken?qry=2026Z26510",
     "sourceCheckedAt": "2026-12-11",
-    "editorialStatus": "concept"
-  },
-  {
-    "id": "kennisnetwerkgastouderopvang-https-www-kennisnetwerkgastouderopvang-nl-p",
-    "sourceId": "kennisnetwerkgastouderopvang:https-www-kennisnetwerkgastouderopvang-nl-p-10573",
-    "title": "Ministerie beantwoordt nieuwe vragen over kwaliteitseisen gastouderopvang",
-    "publishedAt": "2026-11-23",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Branchenieuws",
-    "legalStatusCode": "sector_news",
-    "category": "Kwaliteit",
-    "targets": [
-      "Gastouders"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Sinds 1 juli 2026 gelden nieuwe kwaliteitseisen voor de gastouderopvang.",
-    "summary": "Sinds 1 juli 2026 gelden nieuwe kwaliteitseisen voor de gastouderopvang. Naar aanleiding van vragen uit de sector heeft het ministerie van Sociale Zaken en Werkgelegenheid (SZW) drie aanvullende vragen beantwoord. De antwoorden gaan over de groepssamenstelling in het pedagogisch werkplan, de pedagogische visie van gastouderbureaus en het bewaren van diploma’s van pedagogisch beleidsmedewerkers. De antwoorden […] Het bericht Ministerie beantwoordt nieuwe vragen over kwaliteitseisen gastouderopvang verscheen eerst…",
-    "action": "Beoordeel of het pedagogisch beleidsplan en de werkafspraken op de groep moeten worden bijgewerkt.",
-    "sourceName": "KennisNetwerk GastouderOpvang",
-    "sourceDomain": "kennisnetwerkgastouderopvang.nl",
-    "sourceUrl": "https://www.kennisnetwerkgastouderopvang.nl/ministerie-beantwoordt-nieuwe-vragen-over-kwaliteitseisen-gastouderopvang/",
-    "sourceCheckedAt": "2026-12-22",
-    "editorialStatus": "concept"
-  },
-  {
-    "id": "officielebekendmakingen-kst-37020-viii-118",
-    "sourceId": "officielebekendmakingen:kst-37020-viii-118",
-    "title": "Motie van de leden Dobbe en Moorman over bij hervorming van de kinderopvang de armste gezinnen er niet op achteruit laten gaan",
-    "publishedAt": "2026-11-23",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Wetsvoorstel",
-    "legalStatusCode": "bill",
-    "category": "Wetgeving",
-    "targets": [
-      "BSO",
-      "KDV",
-      "Gastouders"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Kamerstuk (Motie) van Tweede Kamer der Staten-Generaal: Motie van de leden Dobbe en Moorman over bij hervorming van de kinderopvang de armste gezinnen er niet op achteruit laten gaan.",
-    "summary": "Kamerstuk (Motie) van Tweede Kamer der Staten-Generaal: Motie van de leden Dobbe en Moorman over bij hervorming van de kinderopvang de armste gezinnen er niet op achteruit laten gaan. Dossier: Vaststelling van de begrotingsstaten van het Ministerie van Onderwijs, Cultuur en Wetenschap (VIII) voor het jaar 2027. Onderwerp: Financiën | Begroting.",
-    "action": "Volg de verdere behandeling in de Tweede en Eerste Kamer; wijzig uw beleid pas na definitieve vaststelling.",
-    "sourceName": "Kamerstuk (kst-37020-VIII-118)",
-    "sourceDomain": "officielebekendmakingen.nl",
-    "sourceUrl": "https://zoek.officielebekendmakingen.nl/kst-37020-VIII-118.html",
-    "sourceCheckedAt": "2026-12-11",
-    "editorialStatus": "concept"
-  },
-  {
-    "id": "kennisnetwerkgastouderopvang-https-www-kennisnetwerkgastouderopvang-nl-p",
-    "sourceId": "kennisnetwerkgastouderopvang:https-www-kennisnetwerkgastouderopvang-nl-p-10556",
-    "title": "Week tegen Kindermishandeling: wat doe jij als je je zorgen maakt om een kind?",
-    "publishedAt": "2026-11-17",
-    "effectiveDate": null,
-    "effectiveLabel": "Zie officiële bron",
-    "legalStatus": "Branchenieuws",
-    "legalStatusCode": "sector_news",
-    "category": "Veiligheid",
-    "targets": [
-      "Gastouders"
-    ],
-    "isMajorChange": false,
-    "readingTimeMinutes": 1,
-    "whatChanged": "Van 16 tot en met 22 november 2026 is het de Week tegen Kindermishandeling.",
-    "summary": "Van 16 tot en met 22 november 2026 is het de Week tegen Kindermishandeling. Dit jaar staat de landelijke campagne in het teken van de vraag ‘Wat doe jij?’. Want wat doe je wanneer je vermoedt dat een kind thuis niet veilig is, maar niet zeker weet wat er aan de hand is? Ook voor […] Het bericht Week tegen Kindermishandeling: wat doe jij als je je zorgen maakt om een kind? verscheen eerst op KennisNetwerk GastouderOpvang .",
-    "action": "Controleer of PRK-koppelingen, VOG's en het veiligheids- en gezondheidsbeleid volledig actueel zijn.",
-    "sourceName": "KennisNetwerk GastouderOpvang",
-    "sourceDomain": "kennisnetwerkgastouderopvang.nl",
-    "sourceUrl": "https://www.kennisnetwerkgastouderopvang.nl/week-tegen-kindermishandeling-wat-doe-jij-als-je-je-zorgen-maakt-om-een-kind/",
-    "sourceCheckedAt": "2026-12-22",
     "editorialStatus": "concept"
   },
   {

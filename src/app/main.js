@@ -67,14 +67,6 @@ export const VIEW_REGISTRY = [
     render: renderSourcesView,
   },
   {
-    id: 'redactie',
-    label: 'Redactie',
-    heading: 'Redactionele wachtrij',
-    intro:
-      'Beoordeel automatisch verzamelde conceptberichten voordat ze in het publieke nieuwsoverzicht verschijnen.',
-    render: renderEditorialView,
-  },
-  {
     id: 'feedback',
     label: 'Feedback',
     heading: 'Help OpvangRadar NL verbeteren',

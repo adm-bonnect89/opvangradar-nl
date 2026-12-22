@@ -98,6 +98,7 @@ create table if not exists public.articles (
     category in (
       'Ouders',
       'Medewerkers',
+      'Wetsvoorstel',
       'Financiën',
       'Wetgeving',
       'Personeel',
@@ -194,6 +195,7 @@ create table if not exists public.action_templates (
     category in (
       'Ouders',
       'Medewerkers',
+      'Wetsvoorstel',
       'Financiën',
       'Wetgeving',
       'Personeel',

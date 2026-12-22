@@ -24,20 +24,20 @@ test('getUpcomingAlerts returns upcoming effective dates within horizon sorted c
   }
 });
 
-test('buildOrganizationDigest produces PII-free BSO AlShams readiness summary', async () => {
+test('buildOrganizationDigest produces PII-free organization readiness summary', async () => {
   const [articles, tasks] = await Promise.all([
     readFile(resolve(ROOT_DIR, 'data/published-articles.json'), 'utf8').then(JSON.parse),
     readFile(resolve(ROOT_DIR, 'data/default-tasks.json'), 'utf8').then(JSON.parse),
   ]);
 
   const digest = buildOrganizationDigest(articles, tasks, ['a'], {
-    organizationName: 'BSO AlShams',
+    organizationName: 'Mijn Kinderopvang',
     targetGroup: 'BSO',
     now: new Date('2026-12-22T12:00:00Z'),
     withinDays: 30,
   });
 
-  assert.equal(digest.organizationName, 'BSO AlShams');
+  assert.equal(digest.organizationName, 'Mijn Kinderopvang');
   assert.equal(digest.targetGroup, 'BSO');
   assert.ok(digest.metrics.totalRelevantArticles >= 7);
   assert.ok(digest.metrics.upcomingAlertsCount >= 2);

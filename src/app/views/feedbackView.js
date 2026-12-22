@@ -19,7 +19,7 @@ const RATING_OPTIONS = Object.freeze([
  */
 function downloadFeedbackFile(feedback, doc = globalThis.document) {
   const lines = [
-    'OpvangRadar NL — Pilotfeedback (BSO AlShams)',
+    'OpvangRadar NL — Feedback',
     `Beoordeling: ${feedback.rating}`,
     '',
     'Opmerkingen:',

@@ -2,7 +2,7 @@
  * OpvangRadar NL — Fase 2 Organisatie-overzicht & Meldingen (P2)
  *
  * Pure, PII-vrije hulpfuncties voor aankomende ingangsdata, belangrijke wijzigingen
- * en organisatiedashboards (bijv. BSO AlShams). Klaar voor koppeling met
+ * en organisatiedashboards. Klaar voor koppeling met
  * Supabase Edge Functions of push-/e-mailmeldingen.
  */
 
@@ -73,7 +73,7 @@ export function getUpcomingAlerts(articles, options = {}) {
  * @param {{ organizationName?: string, targetGroup?: string, now?: Date, withinDays?: number }} [options]
  */
 export function buildOrganizationDigest(articles, tasks, completedTaskIds = [], options = {}) {
-  const organizationName = options.organizationName || 'BSO AlShams';
+  const organizationName = options.organizationName || 'Mijn Kinderopvangorganisatie';
   const targetGroup = options.targetGroup || 'BSO';
   const completedSet = completedTaskIds instanceof Set ? completedTaskIds : new Set(completedTaskIds || []);
 

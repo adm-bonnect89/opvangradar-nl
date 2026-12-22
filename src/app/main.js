@@ -71,7 +71,7 @@ export const VIEW_REGISTRY = [
     label: 'Feedback',
     heading: 'Help OpvangRadar NL verbeteren',
     intro:
-      'Deel jouw ervaringen uit de pilot bij BSO AlShams. Zonder persoonsgegevens en volledig onder eigen controle.',
+      'Deel jouw ervaringen met OpvangRadar NL. Zonder persoonsgegevens en volledig onder eigen controle.',
     render: renderFeedbackView,
   },
 ];
@@ -588,7 +588,7 @@ export async function bootApp({
       el('section', { className: 'panel' }, [
         el('h2', { className: 'sidebar-title' }, ['Help ons verbeteren']),
         el('p', { className: 'quiet' }, [
-          'Test deze pilot met jouw team bij BSO AlShams. Welke informatie of actie mis je nog?',
+          'Test OpvangRadar NL met jouw team. Welke informatie of actie mis je nog?',
         ]),
         el(
           'button',

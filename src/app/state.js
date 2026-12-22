@@ -166,6 +166,7 @@ export function createAppState({
     category: 'Alles',
     legalStatusCode: 'Alles',
     onlyMajorChanges: false,
+    isSearchOpen: false,
     savedIds: sanitizeStringList(store.getJson(STORAGE_KEYS.saved, [])),
     doneTaskIds: sanitizeStringList(store.getJson(STORAGE_KEYS.done, [])),
     customTasks: sanitizeCustomTasks(store.getJson(STORAGE_KEYS.customTasks, [])),
@@ -248,6 +249,15 @@ export function createAppState({
 
     toggleMajorChanges() {
       state.onlyMajorChanges = !state.onlyMajorChanges;
+    },
+
+    toggleSearchOpen() {
+      state.isSearchOpen = !state.isSearchOpen;
+      return state.isSearchOpen;
+    },
+
+    setSearchOpen(open) {
+      state.isSearchOpen = Boolean(open);
     },
 
     resetFilters() {

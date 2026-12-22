@@ -36,6 +36,7 @@ export class StaticJsonRepository extends ArticleRepository {
     /** @type {{ approved: import('./articleRepository.js').Article[], rejectedIds: string[] }} */
     this._memoryOverlay = { approved: [], rejectedIds: [] };
     this._storageWriteFailed = false;
+    this._lastDrafts = null;
   }
 
   /**
@@ -203,6 +204,7 @@ export class StaticJsonRepository extends ArticleRepository {
       }
     }
 
+    this._lastDrafts = drafts;
     return drafts;
   }
 
@@ -256,7 +258,9 @@ export class StaticJsonRepository extends ArticleRepository {
   async approveDraft(id) {
     if (typeof id !== 'string' || !id.trim()) return null;
 
-    const drafts = await this.getDraftArticles();
+    const drafts = Array.isArray(this._lastDrafts)
+      ? this._lastDrafts
+      : await this.getDraftArticles();
     const draft = drafts.find((item) => item.id === id);
     if (!draft) return null;
 
@@ -276,6 +280,7 @@ export class StaticJsonRepository extends ArticleRepository {
 
     const nextRejected = overlay.rejectedIds.filter((rejId) => rejId !== id);
     this._writeOverlay({ approved: nextApproved, rejectedIds: nextRejected });
+    this._lastDrafts = drafts.filter((item) => item.id !== id);
 
     return approvedArticle;
   }
@@ -289,7 +294,9 @@ export class StaticJsonRepository extends ArticleRepository {
   async rejectDraft(id) {
     if (typeof id !== 'string' || !id.trim()) return false;
 
-    const drafts = await this.getDraftArticles();
+    const drafts = Array.isArray(this._lastDrafts)
+      ? this._lastDrafts
+      : await this.getDraftArticles();
     const exists = drafts.some((item) => item.id === id);
     if (!exists) return false;
 
@@ -300,6 +307,7 @@ export class StaticJsonRepository extends ArticleRepository {
       : [...overlay.rejectedIds, id];
 
     this._writeOverlay({ approved: nextApproved, rejectedIds: nextRejected });
+    this._lastDrafts = drafts.filter((item) => item.id !== id);
     return true;
   }
 

@@ -195,8 +195,18 @@ def get_article_cards(page: Page) -> Locator:
     return page.locator("main article")
 
 
+def ensure_search_panel_open(page: Page) -> None:
+    """Open the collapsible Zoeken/filter container if a toggle button is collapsed."""
+    toggle = page.locator("main").get_by_role("button", name=re.compile(r"zoeken", re.I))
+    if toggle.count() > 0:
+        btn = toggle.first
+        if btn.get_attribute("aria-expanded") == "false":
+            btn.click()
+
+
 def get_search_input(page: Page) -> Locator:
     """Locate the accessible search input on the Nieuws view."""
+    ensure_search_panel_open(page)
     searchbox = page.get_by_role("searchbox", name=re.compile(r"zoek", re.I))
     if searchbox.count() > 0:
         return searchbox.first
@@ -210,6 +220,7 @@ def get_search_input(page: Page) -> Locator:
 
 def get_category_select(page: Page) -> Locator:
     """Locate the Category <select> by accessible label."""
+    ensure_search_panel_open(page)
     sel = page.get_by_label(re.compile(r"categorie", re.I))
     assert sel.count() > 0, "Category <select> with accessible label matching /categorie/i not found"
     return sel.first
@@ -217,6 +228,7 @@ def get_category_select(page: Page) -> Locator:
 
 def get_legal_status_select(page: Page) -> Locator:
     """Locate the Legal Status <select> by accessible label."""
+    ensure_search_panel_open(page)
     sel = page.get_by_label(re.compile(r"juridische status|status", re.I))
     assert sel.count() > 0, (
         "Legal status <select> with accessible label matching /juridische status|status/i not found"

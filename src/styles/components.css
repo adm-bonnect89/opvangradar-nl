@@ -265,6 +265,47 @@
 }
 
 /* Filter Bar & Controls */
+.news-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.news-top-bar .filter-group {
+  margin-bottom: 0;
+}
+
+.search-toggle-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-toggle-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-subtle);
+}
+
+.search-toggle-btn[aria-expanded="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink-primary);
+}
+
 .filter-group {
   display: flex;
   flex-wrap: wrap;
@@ -293,6 +334,10 @@
   border-color: var(--accent-border);
   color: var(--ink-primary);
   font-weight: 700;
+}
+
+.controls-panel[hidden] {
+  display: none;
 }
 
 .controls-panel {

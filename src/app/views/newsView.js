@@ -300,20 +300,30 @@ export function renderNewsView({ store, actions }) {
     ['Belangrijke wijzigingen']
   );
 
-  syncClearButton();
-  renderResults();
-
-  container.appendChild(
-    renderAudienceFilterBar({
-      currentTarget: state.target,
-      onSelectTarget: (targetName) => actions.setTarget(targetName),
-    })
+  const hasActiveFilter = Boolean(
+    state.query ||
+      state.category !== 'Alles' ||
+      state.legalStatusCode !== 'Alles' ||
+      state.onlyMajorChanges
   );
+  const initialOpen = Boolean(state.isSearchOpen || hasActiveFilter);
+  if (initialOpen !== state.isSearchOpen) {
+    store.setSearchOpen(initialOpen);
+  }
 
-  container.appendChild(
-    el('section', { className: 'controls-panel', 'aria-label': 'Zoeken en filteren' }, [
+  const controlsPanel = el(
+    'section',
+    {
+      id: 'news-controls-panel',
+      className: 'controls-panel',
+      'aria-label': 'Zoeken en filteren',
+      hidden: !initialOpen,
+    },
+    [
       el('div', { className: 'control-field control-field-full' }, [
-        el('label', { className: 'control-label', htmlFor: 'news-search' }, ['Zoek in nieuwsberichten']),
+        el('label', { className: 'control-label', htmlFor: 'news-search' }, [
+          'Zoek in nieuwsberichten',
+        ]),
         el('div', { className: 'search-row' }, [searchInput, clearSlotEl]),
       ]),
       el('div', { className: 'control-field' }, [
@@ -321,12 +331,50 @@ export function renderNewsView({ store, actions }) {
         categorySelect,
       ]),
       el('div', { className: 'control-field' }, [
-        el('label', { className: 'control-label', htmlFor: 'news-legal-status' }, ['Juridische status']),
+        el('label', { className: 'control-label', htmlFor: 'news-legal-status' }, [
+          'Juridische status',
+        ]),
         legalStatusSelect,
       ]),
       el('div', { className: 'controls-footer' }, [majorToggleBtn]),
+    ]
+  );
+
+  const searchToggleBtn = el(
+    'button',
+    {
+      type: 'button',
+      className: 'search-toggle-btn',
+      'aria-expanded': initialOpen ? 'true' : 'false',
+      'aria-controls': 'news-controls-panel',
+      on: {
+        click: () => {
+          const nextOpen = store.toggleSearchOpen();
+          searchToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+          controlsPanel.hidden = !nextOpen;
+          if (nextOpen) {
+            searchInput.focus();
+          }
+        },
+      },
+    },
+    ['🔍 Zoeken']
+  );
+
+  syncClearButton();
+  renderResults();
+
+  container.appendChild(
+    el('div', { className: 'news-top-bar' }, [
+      renderAudienceFilterBar({
+        currentTarget: state.target,
+        onSelectTarget: (targetName) => actions.setTarget(targetName),
+      }),
+      searchToggleBtn,
     ])
   );
+
+  container.appendChild(controlsPanel);
 
   container.appendChild(
     el('div', { className: 'section-head' }, [

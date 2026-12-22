@@ -13,6 +13,7 @@ import {
 import { clearChildren, el, safeExternalLink } from './security.js';
 import { createAppState } from './state.js';
 import { initThemeToggle } from './theme.js';
+import { fetchCurrentUser, openAccountModal } from './views/accountModal.js';
 import { renderActionsView } from './views/actionsView.js';
 import { renderAgendaView } from './views/agendaView.js';
 import { renderEditorialView } from './views/editorialView.js';
@@ -108,6 +109,7 @@ export async function bootApp({
   const viewRootEl = doc.getElementById('view-root');
   const sidebarEl = doc.getElementById('context-sidebar');
   const themeToggleBtn = doc.getElementById('theme-toggle');
+  const authBtn = doc.getElementById('auth-btn');
 
   let renderBanners = () => {};
 
@@ -123,6 +125,34 @@ export async function bootApp({
       renderBanners();
     },
   });
+
+  let currentAuthUser = null;
+  const syncAuthButton = () => {
+    if (!authBtn) return;
+    authBtn.textContent = currentAuthUser
+      ? currentAuthUser.role === 'admin'
+        ? `Beheer (${currentAuthUser.name})`
+        : currentAuthUser.name
+      : 'Inloggen';
+  };
+  if (authBtn) {
+    authBtn.addEventListener('click', () => {
+      openAccountModal({
+        doc,
+        initialUser: currentAuthUser,
+        onAuthChange: (user) => {
+          currentAuthUser = user;
+          syncAuthButton();
+        },
+      });
+    });
+    fetchCurrentUser().then((user) => {
+      if (user) {
+        currentAuthUser = user;
+        syncAuthButton();
+      }
+    });
+  }
 
   let activeModalCleanup = null;
 

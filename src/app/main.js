@@ -3,8 +3,14 @@
  */
 
 import { StaticJsonRepository } from '../repositories/staticJsonRepository.js';
-import { formatShortDateParts } from './formatters.js';
-import { clearChildren, el } from './security.js';
+import {
+  formatDutchDate,
+  formatReadingTime,
+  formatShortDateParts,
+  formatTargets,
+  getLegalStatusLabel,
+} from './formatters.js';
+import { clearChildren, el, safeExternalLink } from './security.js';
 import { createAppState } from './state.js';
 import { initThemeToggle } from './theme.js';
 import { renderActionsView } from './views/actionsView.js';
@@ -126,13 +132,178 @@ export async function bootApp({
     },
   });
 
+  let activeModalCleanup = null;
+
+  function closeArticleModal() {
+    if (typeof activeModalCleanup === 'function') {
+      activeModalCleanup();
+      activeModalCleanup = null;
+    }
+  }
+
+  function openArticleModal(article) {
+    if (!article || !doc || !doc.body) return;
+    closeArticleModal();
+
+    const previousFocus = doc.activeElement;
+    const statusLabel = getLegalStatusLabel(article.legalStatusCode, article.legalStatus);
+    const metaNodes = [
+      el('span', { className: `status-badge status-${article.legalStatusCode}` }, [statusLabel]),
+    ];
+    if (article.isMajorChange) {
+      metaNodes.push(el('span', { className: 'major-badge' }, ['Belangrijke wijziging']));
+    }
+    metaNodes.push(
+      el('span', { className: 'meta-category' }, [article.category]),
+      el('span', {}, [`· ${formatDutchDate(article.publishedAt)}`]),
+      el('span', {}, [`· ${formatReadingTime(article.readingTimeMinutes)}`])
+    );
+
+    let saveBtnRef = null;
+    const syncSaveButton = () => {
+      if (!saveBtnRef) return;
+      const saved = store.isSaved(article.id);
+      saveBtnRef.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      saveBtnRef.textContent = saved ? '✓ Opgeslagen' : '+ Opslaan';
+    };
+
+    saveBtnRef = el(
+      'button',
+      {
+        type: 'button',
+        className: 'save-btn',
+        on: {
+          click: () => {
+            actions.toggleSaved(article.id);
+            syncSaveButton();
+          },
+        },
+      },
+      ['+ Opslaan']
+    );
+    syncSaveButton();
+
+    const closeBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: 'modal-close-btn',
+        'aria-label': 'Sluit artikel',
+        on: { click: closeArticleModal },
+      },
+      ['Sluiten ✕']
+    );
+
+    const bodyNodes = [
+      el('div', { className: 'modal-header' }, [
+        el('div', { className: 'card-meta' }, metaNodes),
+        closeBtn,
+      ]),
+      el('h2', { id: 'article-modal-title', className: 'modal-title' }, [article.title]),
+      el('p', { className: 'card-applicability' }, [
+        el('strong', {}, ['Voor: ']),
+        formatTargets(article.targets),
+        ' · ',
+        el('strong', {}, ['Ingangsdatum: ']),
+        article.effectiveLabel,
+      ]),
+      el('p', { className: 'card-what-changed' }, [
+        el('span', { className: 'card-what-changed-label' }, ['Wat is er veranderd? ']),
+        article.whatChanged,
+      ]),
+    ];
+
+    if (article.summary && article.summary.trim() !== article.whatChanged.trim()) {
+      bodyNodes.push(el('p', { className: 'card-summary' }, [article.summary]));
+    }
+
+    bodyNodes.push(
+      el('div', { className: 'action-callout' }, [
+        el('strong', { className: 'action-callout-title' }, ['Wat kun je doen?']),
+        el('p', {}, [article.action]),
+      ]),
+      el('div', { className: 'card-footer' }, [
+        el('div', { className: 'source-block' }, [
+          safeExternalLink(
+            article.sourceUrl,
+            `${article.sourceName} (${article.sourceDomain}) ↗`,
+            { className: 'source-link' }
+          ),
+          el('span', { className: 'source-checked' }, [
+            `Bron gecontroleerd: ${formatDutchDate(article.sourceCheckedAt, article.sourceCheckedAt)}`,
+          ]),
+        ]),
+        el('div', { className: 'modal-footer-actions' }, [
+          saveBtnRef,
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'btn-secondary',
+              on: { click: closeArticleModal },
+            },
+            ['Sluiten']
+          ),
+        ]),
+      ])
+    );
+
+    const dialogEl = el(
+      'div',
+      {
+        className: 'modal-dialog',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-labelledby': 'article-modal-title',
+      },
+      bodyNodes
+    );
+
+    const backdropEl = el(
+      'div',
+      {
+        className: 'modal-backdrop',
+        on: {
+          click: (event) => {
+            if (event.target === backdropEl) closeArticleModal();
+          },
+        },
+      },
+      [dialogEl]
+    );
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        closeArticleModal();
+      }
+    };
+
+    doc.addEventListener('keydown', onKeyDown);
+    doc.body.appendChild(backdropEl);
+    closeBtn.focus();
+
+    activeModalCleanup = () => {
+      doc.removeEventListener('keydown', onKeyDown);
+      if (backdropEl.parentNode) {
+        backdropEl.parentNode.removeChild(backdropEl);
+      }
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+        previousFocus.focus();
+      }
+    };
+  }
+
   const actions = {
     navigate(pageId) {
+      closeArticleModal();
       store.setPage(pageId);
       renderAll();
       if (typeof globalThis.scrollTo === 'function') {
         globalThis.scrollTo({ top: 0, behavior: 'auto' });
       }
+    },
+    openArticle(article) {
+      openArticleModal(article);
     },
     setTarget(nextTarget) {
       store.setTarget(nextTarget);
@@ -302,26 +473,43 @@ export async function bootApp({
     const { relevantCount, upcomingCount, openTasksCount } = store.getMetrics();
 
     const items = [
-      { value: String(relevantCount), label: 'Relevante berichten' },
+      {
+        value: String(relevantCount),
+        label: 'Relevante berichten',
+        onClick: () => {
+          store.resetFilters();
+          actions.navigate('nieuws');
+        },
+      },
       {
         value: String(upcomingCount),
         label:
           upcomingCount === 1
             ? 'Aankomende vastgestelde wijziging'
             : 'Aankomende vastgestelde wijzigingen',
+        onClick: () => actions.navigate('agenda'),
       },
       {
         value: String(openTasksCount),
         label: openTasksCount === 1 ? 'Open actiepunt' : 'Open actiepunten',
+        onClick: () => actions.navigate('acties'),
       },
     ];
 
     for (const item of items) {
       metricsEl.appendChild(
-        el('div', { className: 'metric' }, [
-          el('strong', { className: 'metric-value' }, [item.value]),
-          el('span', { className: 'metric-label' }, [item.label]),
-        ])
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'metric metric-btn',
+            on: { click: item.onClick },
+          },
+          [
+            el('strong', { className: 'metric-value' }, [item.value]),
+            el('span', { className: 'metric-label' }, [item.label]),
+          ]
+        )
       );
     }
   }
@@ -345,18 +533,26 @@ export async function bootApp({
       for (const article of upcoming) {
         const parts = formatShortDateParts(article.effectiveDate);
         upcomingChildren.push(
-          el('div', { className: 'date-row' }, [
-            el('div', { className: 'date-block', 'aria-hidden': 'true' }, [
-              el('strong', {}, [parts ? parts.day : '—']),
-              el('small', {}, [parts ? parts.monthYear : 'ONBEKEND']),
-            ]),
-            el('div', { className: 'date-row-content' }, [
-              el('p', { className: 'date-row-title' }, [article.title]),
-              el('p', { className: 'date-row-meta' }, [
-                `${article.legalStatus} · ${article.effectiveLabel}`,
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'date-row date-row-btn',
+              on: { click: () => actions.openArticle(article) },
+            },
+            [
+              el('div', { className: 'date-block', 'aria-hidden': 'true' }, [
+                el('strong', {}, [parts ? parts.day : '—']),
+                el('small', {}, [parts ? parts.monthYear : 'ONBEKEND']),
               ]),
-            ]),
-          ])
+              el('div', { className: 'date-row-content' }, [
+                el('p', { className: 'date-row-title' }, [article.title]),
+                el('p', { className: 'date-row-meta' }, [
+                  `${article.legalStatus} · ${article.effectiveLabel}`,
+                ]),
+              ]),
+            ]
+          )
         );
       }
     }

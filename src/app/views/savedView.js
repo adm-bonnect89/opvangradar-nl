@@ -46,6 +46,7 @@ export function renderSavedView({ store, actions }) {
         renderArticleCard(article, {
           isSaved: true,
           onToggleSave: (id) => actions.toggleSaved(id),
+          onOpenArticle: (item) => actions.openArticle(item),
         })
       );
     }

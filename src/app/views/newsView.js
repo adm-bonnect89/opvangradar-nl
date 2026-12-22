@@ -53,7 +53,7 @@ export function renderAudienceFilterBar({ currentTarget, onSelectTarget }) {
  * @param {{ isSaved: boolean, onToggleSave: (articleId: string) => void }} props
  * @returns {HTMLElement}
  */
-export function renderArticleCard(article, { isSaved, onToggleSave }) {
+export function renderArticleCard(article, { isSaved, onToggleSave, onOpenArticle = null }) {
   const statusLabel = getLegalStatusLabel(article.legalStatusCode, article.legalStatus);
   const metaChildren = [
     el(
@@ -98,9 +98,23 @@ export function renderArticleCard(article, { isSaved, onToggleSave }) {
     [isSaved ? '✓ Opgeslagen' : '+ Opslaan']
   );
 
+  const titleNode = onOpenArticle
+    ? el('h3', { className: 'card-title' }, [
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'card-title-btn',
+            on: { click: () => onOpenArticle(article) },
+          },
+          [article.title]
+        ),
+      ])
+    : el('h3', { className: 'card-title' }, [article.title]);
+
   const cardChildren = [
     el('div', { className: 'card-meta' }, metaChildren),
-    el('h3', { className: 'card-title' }, [article.title]),
+    titleNode,
     el('p', { className: 'card-applicability' }, [
       el('strong', {}, ['Voor: ']),
       formatTargets(article.targets),
@@ -134,14 +148,27 @@ export function renderArticleCard(article, { isSaved, onToggleSave }) {
     ])
   );
 
-  return el(
-    'article',
-    {
-      className: article.isMajorChange ? 'card card-major' : 'card',
-      dataset: { articleId: article.id },
-    },
-    cardChildren
-  );
+  const articleProps = {
+    className: [
+      'card',
+      article.isMajorChange ? 'card-major' : '',
+      onOpenArticle ? 'card-clickable' : '',
+    ]
+      .filter(Boolean)
+      .join(' '),
+    dataset: { articleId: article.id },
+  };
+
+  if (onOpenArticle) {
+    articleProps.on = {
+      click: (event) => {
+        if (event.target && event.target.closest('a, button')) return;
+        onOpenArticle(article);
+      },
+    };
+  }
+
+  return el('article', articleProps, cardChildren);
 }
 
 /**
@@ -191,6 +218,7 @@ export function renderNewsView({ store, actions }) {
         renderArticleCard(article, {
           isSaved: store.isSaved(article.id),
           onToggleSave: (id) => actions.toggleSaved(id),
+          onOpenArticle: (item) => actions.openArticle(item),
         })
       );
     }

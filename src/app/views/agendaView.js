@@ -42,6 +42,7 @@ export function renderAgendaView({ store, actions }) {
         renderArticleCard(article, {
           isSaved: store.isSaved(article.id),
           onToggleSave: (id) => actions.toggleSaved(id),
+          onOpenArticle: (item) => actions.openArticle(item),
         })
       );
     }

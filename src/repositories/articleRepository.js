@@ -5,7 +5,7 @@
 
 /**
  * @typedef {'internet_consultation' | 'bill' | 'adopted_regulation' | 'scheduled_regulation' | 'active_regulation' | 'government_info' | 'sector_news'} LegalStatusCode
- * @typedef {'Wetgeving' | 'Financiën' | 'Personeel' | 'Toezicht' | 'Veiligheid' | 'Kwaliteit'} Category
+ * @typedef {'Ouders' | 'Medewerkers' | 'Financiën' | 'Wetgeving' | 'Personeel' | 'Toezicht' | 'Veiligheid' | 'Kwaliteit'} Category
  * @typedef {'BSO' | 'KDV' | 'Gastouders'} TargetGroup
  * @typedef {'concept' | 'published' | 'rejected'} EditorialStatus
  * @typedef {'ok' | 'error' | 'degraded' | 'manual_only'} SourceStatus
@@ -71,8 +71,10 @@ export const LEGAL_STATUS_MAP = Object.freeze({
 export const LEGAL_STATUS_CODES = Object.freeze(Object.keys(LEGAL_STATUS_MAP));
 
 export const CATEGORIES = Object.freeze([
-  'Wetgeving',
+  'Ouders',
+  'Medewerkers',
   'Financiën',
+  'Wetgeving',
   'Personeel',
   'Toezicht',
   'Veiligheid',

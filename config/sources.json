@@ -218,6 +218,112 @@
       ],
       "manualReason": "Geen officiële RSS-feed of nieuws-API beschikbaar (/rss geeft soft-404 naar error/404.jsp). Handmatige redactiecontrole vereist.",
       "notes": "Beheert Landelijk Register Kinderopvang (LRK) en Personenregister Kinderopvang (PRK). Toon eerlijk als manual_only."
+    },
+    {
+      "sourceId": "bk",
+      "name": "Brancheorganisatie Kinderopvang (BK)",
+      "domain": "kinderopvang.nl",
+      "homepageUrl": "https://www.kinderopvang.nl/nieuws/",
+      "endpoint": "https://cms.kinderopvang.nl/feed/",
+      "secondaryEndpoints": [],
+      "connectorType": "rss",
+      "tier": 2,
+      "mode": "automated",
+      "defaultLegalStatusCode": "sector_news",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "kinderopvang.nl",
+        "www.kinderopvang.nl",
+        "cms.kinderopvang.nl"
+      ],
+      "manualReason": null,
+      "notes": "Geverifieerde WordPress RSS-feed via cms.kinderopvang.nl/feed/ voor branchenieuws, werkgeverszaken, cao en beleid."
+    },
+    {
+      "sourceId": "bmk",
+      "name": "Branchevereniging Maatschappelijke Kinderopvang (BMK)",
+      "domain": "maatschappelijkekinderopvang.nl",
+      "homepageUrl": "https://www.maatschappelijkekinderopvang.nl/actueel/",
+      "endpoint": "https://www.maatschappelijkekinderopvang.nl/feed/",
+      "secondaryEndpoints": [],
+      "connectorType": "rss",
+      "tier": 2,
+      "mode": "automated",
+      "defaultLegalStatusCode": "sector_news",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "maatschappelijkekinderopvang.nl",
+        "www.maatschappelijkekinderopvang.nl"
+      ],
+      "manualReason": null,
+      "notes": "Geverifieerde RSS-feed voor maatschappelijke kinderopvangorganisaties, kwaliteit, pedagogiek en sectorbeleid."
+    },
+    {
+      "sourceId": "kennisnetwerkgastouderopvang",
+      "name": "KennisNetwerk GastouderOpvang",
+      "domain": "kennisnetwerkgastouderopvang.nl",
+      "homepageUrl": "https://www.kennisnetwerkgastouderopvang.nl/",
+      "endpoint": "https://www.kennisnetwerkgastouderopvang.nl/feed/",
+      "secondaryEndpoints": [],
+      "connectorType": "rss",
+      "tier": 2,
+      "mode": "automated",
+      "defaultLegalStatusCode": "sector_news",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "kennisnetwerkgastouderopvang.nl",
+        "www.kennisnetwerkgastouderopvang.nl"
+      ],
+      "manualReason": null,
+      "notes": "Geverifieerde RSS-feed specifiek voor gastouders, gastouderbureaus en vraagouders."
+    },
+    {
+      "sourceId": "boink",
+      "name": "BOinK — Belangenvereniging van Ouders in de Kinderopvang",
+      "domain": "boink.info",
+      "homepageUrl": "https://www.boink.info/nieuws",
+      "endpoint": null,
+      "secondaryEndpoints": [],
+      "connectorType": "manual_only",
+      "tier": 3,
+      "mode": "manual_only",
+      "defaultLegalStatusCode": "sector_news",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "boink.info",
+        "www.boink.info"
+      ],
+      "manualReason": "Geen officiële RSS-feed of nieuws-API beschikbaar (/rss en /feed geven HTTP 404). Handmatige redactiecontrole vereist.",
+      "notes": "Officiële belangenvereniging voor ouders en oudercommissies in de kinderopvang."
+    },
+    {
+      "sourceId": "fnv_kinderopvang",
+      "name": "FNV Kinderopvang (Cao & Arbeidsvoorwaarden)",
+      "domain": "fnv.nl",
+      "homepageUrl": "https://www.fnv.nl/cao-kinderopvang",
+      "endpoint": null,
+      "secondaryEndpoints": [],
+      "connectorType": "manual_only",
+      "tier": 3,
+      "mode": "manual_only",
+      "defaultLegalStatusCode": "sector_news",
+      "requiresKeywordFilter": false,
+      "requiresGzip": false,
+      "missingPubDate": false,
+      "allowedDomains": [
+        "fnv.nl",
+        "www.fnv.nl"
+      ],
+      "manualReason": "Geen officiële RSS-feed of nieuws-API beschikbaar (/rss/nieuws geeft HTTP 404). Handmatige redactiecontrole vereist.",
+      "notes": "Vakbondsinformatie voor pedagogisch medewerkers over cao Kinderopvang, salaris en werkdruk."
     }
   ]
 }

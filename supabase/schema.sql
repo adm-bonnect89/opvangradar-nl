@@ -96,8 +96,10 @@ create table if not exists public.articles (
   ),
   category text not null check (
     category in (
-      'Wetgeving',
+      'Ouders',
+      'Medewerkers',
       'Financiën',
+      'Wetgeving',
       'Personeel',
       'Toezicht',
       'Veiligheid',
@@ -190,8 +192,10 @@ create table if not exists public.action_templates (
   domain_id text not null default 'kinderopvang-nl',
   category text not null check (
     category in (
-      'Wetgeving',
+      'Ouders',
+      'Medewerkers',
       'Financiën',
+      'Wetgeving',
       'Personeel',
       'Toezicht',
       'Veiligheid',

@@ -53,23 +53,40 @@
   },
   "categories": [
     {
-      "id": "Wetgeving",
-      "label": "Wetgeving",
-      "description": "Wetten, besluiten, regelingen, internetconsultaties en Kamerbehandeling.",
+      "id": "Ouders",
+      "label": "Ouders",
+      "description": "Informatie voor ouders en oudercommissies: toeslag, kosten, ouderrechten en opvangkeuze.",
       "keywords": [
-        "wet ",
-        "wetsvoorstel",
-        "besluit",
-        "regeling",
-        "staatsblad",
-        "staatscourant",
-        "kamerstuk",
-        "amendement",
-        "motie",
-        "verzamelwet",
-        "internetconsultatie",
-        "raad van state",
-        "artikel 1."
+        "ouders",
+        "oudercommissie",
+        "ouderbijdrage",
+        "vraagouder",
+        "medezeggenschap",
+        "boink",
+        "kinderopvangtoeslag",
+        "betaalbaarheid"
+      ]
+    },
+    {
+      "id": "Medewerkers",
+      "label": "Medewerkers",
+      "description": "Nieuws voor pedagogisch medewerkers en gastouders: CAO, loon, roosters, werkdruk en scholing.",
+      "keywords": [
+        "cao",
+        "loon",
+        "salaris",
+        "werkdruk",
+        "personeelstekort",
+        "rooster",
+        "leerlingen",
+        "bio",
+        "pedagogisch professional",
+        "coaching",
+        "permanente educatie",
+        "fnv",
+        "cnv",
+        "ppink",
+        "fcb"
       ]
     },
     {
@@ -89,6 +106,26 @@
         "inkomen",
         "vergoeding",
         "belastingdienst"
+      ]
+    },
+    {
+      "id": "Wetgeving",
+      "label": "Wetgeving",
+      "description": "Wetten, besluiten, regelingen, internetconsultaties en Kamerbehandeling.",
+      "keywords": [
+        "wet ",
+        "wetsvoorstel",
+        "besluit",
+        "regeling",
+        "staatsblad",
+        "staatscourant",
+        "kamerstuk",
+        "amendement",
+        "motie",
+        "verzamelwet",
+        "internetconsultatie",
+        "raad van state",
+        "artikel 1."
       ]
     },
     {
@@ -302,6 +339,8 @@
       "scheduled_regulation": "Plan de benodigde aanpassingen in beleid, administratie en oudercommunicatie ruim vóór de ingangsdatum."
     },
     "byCategory": {
+      "Ouders": "Leg kort aan ouders of de oudercommissie uit wat dit voor hen betekent (bijvoorbeeld voor kosten, toeslag of opvangtijden).",
+      "Medewerkers": "Bespreek dit met het team op de groep en controleer of roosters, CAO-afspraken of scholing aangepast moeten worden.",
       "Wetgeving": "Controleer welke onderdelen van de regeling voor uw opvangsoort gelden en noteer relevante data in de jaarplanning.",
       "Financiën": "Controleer de gevolgen voor tarieven, begroting en oudercommunicatie en informeer ouders tijdig over wijzigingen.",
       "Personeel": "Controleer roosters, diploma- en taaleisen en bespreek mogelijke gevolgen met leidinggevenden en HR.",

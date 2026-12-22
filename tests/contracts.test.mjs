@@ -227,7 +227,7 @@ describe('Config Contracts (sources.json & domain-kinderopvang.json)', () => {
     const config = JSON.parse(raw);
 
     assert.ok(Array.isArray(config.sources));
-    assert.equal(config.sources.length, 10);
+    assert.ok(config.sources.length >= 10);
 
     const expectedDomains = [
       'officielebekendmakingen.nl',

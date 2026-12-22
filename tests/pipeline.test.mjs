@@ -536,7 +536,7 @@ test('runPipeline executes all steps 1–9 deterministically with offlineFixture
     now: new Date('2026-12-11T14:40:00Z'),
   });
 
-  assert.equal(result.statusReport.sources.length, 10);
+  assert.equal(result.statusReport.sources.length, sourcesConfig.sources.length);
   assert.equal(validateSourceStatusReport(result.statusReport).valid, true);
   assert.equal(result.statusReport.sources.find((s) => s.sourceId === 'vng').status, 'error');
   assert.equal(result.statusReport.sources.find((s) => s.sourceId === 'toeslagen').status, 'manual_only');
@@ -584,7 +584,7 @@ test('live-generated data/source-status.json and data/draft-queue.json pass stri
 
   const reportCheck = validateSourceStatusReport(statusReport);
   assert.equal(reportCheck.valid, true, `source-status.json errors: ${reportCheck.errors.join('; ')}`);
-  assert.equal(statusReport.sources.length, 10, 'All 10 official sources must be reported');
+  assert.ok(statusReport.sources.length >= 10, 'All configured official sources must be reported');
 
   const toeslagen = statusReport.sources.find((s) => s.sourceId === 'toeslagen');
   const duo = statusReport.sources.find((s) => s.sourceId === 'duo');

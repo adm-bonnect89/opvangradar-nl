@@ -17,7 +17,7 @@
  *   --dry-run                  Run full pipeline without writing output files
  */
 
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -119,16 +119,37 @@ export async function runPipeline(options = {}) {
   // Step 8: Source URL, domain allowlist, date & schema verification
   const step8 = verifySources(step7Items, { now });
 
-  // Step 9: Queue verified items as mandatory `concept` drafts & persist source status
-  const step9 = await queueDraftsAndStatus({
-    verifiedArticles: step8.verifiedArticles,
-    existingDrafts,
-    sourceStatuses: step1.sourceStatuses,
-    generatedAt: step1.generatedAt,
-    draftQueuePath,
-    sourceStatusPath,
-    dryRun: Boolean(options.dryRun),
-  });
+  let newlyPublishedCount = 0;
+  let step9;
+  if (options.autoPublish && !options.dryRun) {
+    const publishedToAdd = step8.verifiedArticles.map((article) => ({
+      ...article,
+      editorialStatus: 'published',
+    }));
+    const updatedPublished = [...existingPublished, ...publishedToAdd];
+    await writeFile(publishedArticlesPath, `${JSON.stringify(updatedPublished, null, 2)}\n`, 'utf8');
+    newlyPublishedCount = publishedToAdd.length;
+    step9 = await queueDraftsAndStatus({
+      verifiedArticles: [],
+      existingDrafts,
+      sourceStatuses: step1.sourceStatuses,
+      generatedAt: step1.generatedAt,
+      draftQueuePath,
+      sourceStatusPath,
+      dryRun: false,
+    });
+  } else {
+    // Step 9: Queue verified items as mandatory `concept` drafts & persist source status
+    step9 = await queueDraftsAndStatus({
+      verifiedArticles: step8.verifiedArticles,
+      existingDrafts,
+      sourceStatuses: step1.sourceStatuses,
+      generatedAt: step1.generatedAt,
+      draftQueuePath,
+      sourceStatusPath,
+      dryRun: Boolean(options.dryRun),
+    });
+  }
 
   return {
     generatedAt: step1.generatedAt,
@@ -141,6 +162,7 @@ export async function runPipeline(options = {}) {
       verifiedCount: step8.verifiedArticles.length,
       rejectedCount: step8.rejectedItems.length,
       newlyQueuedCount: step9.newlyQueuedCount,
+      newlyPublishedCount,
       totalDraftsInQueue: step9.drafts.length,
     },
     drafts: step9.drafts,
@@ -163,6 +185,7 @@ function parseCliArgs(argv) {
     offlineFixturesPath: getArg('--offline-fixtures') ? resolve(getArg('--offline-fixtures')) : null,
     onlySourceId: getArg('--source'),
     dryRun: argv.includes('--dry-run'),
+    autoPublish: argv.includes('--auto-publish'),
   };
 }
 
@@ -172,7 +195,7 @@ async function main() {
 
   console.log(`OpvangRadar NL — Nieuwsverwerking voltooid (${result.generatedAt})`);
   console.log(
-    `Bronnen: ${result.stats.sourcesChecked} | Opgehaald: ${result.stats.rawCollected} | Relevant: ${result.stats.relevantCount} | Dubbel verwijderd: ${result.stats.duplicatesRemoved} | Geverifieerd: ${result.stats.verifiedCount} | Nieuw in conceptwachtrij: ${result.stats.newlyQueuedCount} | Totaal concepten: ${result.stats.totalDraftsInQueue}`
+    `Bronnen: ${result.stats.sourcesChecked} | Opgehaald: ${result.stats.rawCollected} | Relevant: ${result.stats.relevantCount} | Dubbel verwijderd: ${result.stats.duplicatesRemoved} | Geverifieerd: ${result.stats.verifiedCount} | Direct gepubliceerd: ${result.stats.newlyPublishedCount} | Nieuw in conceptwachtrij: ${result.stats.newlyQueuedCount} | Totaal concepten: ${result.stats.totalDraftsInQueue}`
   );
   for (const src of result.statusReport.sources) {
     const httpLabel = src.httpStatus !== null ? `HTTP ${src.httpStatus}` : 'n.v.t.';

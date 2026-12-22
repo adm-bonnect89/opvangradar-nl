@@ -11,6 +11,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "ingest": "node src/pipeline/runPipeline.mjs",
+    "ingest:publish": "node src/pipeline/runPipeline.mjs --auto-publish",
     "verify:sources": "node scripts/verify-sources.mjs",
     "test:contracts": "node --test tests/contracts.test.mjs",
     "test:pipeline": "node --test tests/pipeline.test.mjs",

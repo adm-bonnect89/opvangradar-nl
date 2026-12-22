@@ -40,5 +40,41 @@
     "articleId": "gastouder",
     "title": "Nieuwe kwaliteitseisen gastouderopvang nalopen",
     "targets": ["Gastouders"]
+  },
+  {
+    "id": "h",
+    "articleId": "fnv-cao-2027-2028",
+    "title": "Onderhandelingsresultaat cao Kinderopvang 2027–2028 met team delen",
+    "targets": ["BSO", "KDV", "Gastouders"]
+  },
+  {
+    "id": "i",
+    "articleId": "boink-kosten-toeslag",
+    "title": "Tariefopbouw en oudercommissie-adviesrecht voor 2027 checken",
+    "targets": ["BSO", "KDV", "Gastouders"]
+  },
+  {
+    "id": "j",
+    "articleId": "bk-evc-2027",
+    "title": "Lopende EVC-trajecten van medewerkers vóór 1 januari 2027 checken",
+    "targets": ["BSO", "KDV"]
+  },
+  {
+    "id": "k",
+    "articleId": "bmk-toeslagen-dec-2026",
+    "title": "Jaarlevering 2026 voor Dienst Toeslagen in kindsoftware controleren",
+    "targets": ["BSO", "KDV", "Gastouders"]
+  },
+  {
+    "id": "l",
+    "articleId": "kn-gastouders-2027",
+    "title": "Vijf aandachtspunten voor gastouders in 2027 doornemen",
+    "targets": ["Gastouders"]
+  },
+  {
+    "id": "m",
+    "articleId": "kn-meldcode-kindermishandeling",
+    "title": "Meldcode kindermishandeling en Veilig Thuis-nummer met team opfrissen",
+    "targets": ["BSO", "KDV", "Gastouders"]
   }
 ]

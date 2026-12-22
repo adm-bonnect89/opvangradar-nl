@@ -1,0 +1,40 @@
+name: Dagelijkse Nieuwsupdate OpvangRadar NL
+
+on:
+  schedule:
+    # Elke werkdag om 07:00 Nederlandse tijd (06:00 UTC in wintertijd)
+    - cron: '0 6 * * 1-5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  ingest-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository uitchecken
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 instellen
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Nieuwsbronnen ophalen en direct publiceren
+        run: npm run ingest:publish
+
+      - name: Productiebuild en contracttests draaien
+        run: npm run build && npm run test:all
+
+      - name: Wijzigingen committen en pushen indien vernieuwd
+        run: |
+          git config user.name "OpvangRadar Bot"
+          git config user.email "bot@opvangradar.nl"
+          if [ -n "$(git status --porcelain data/ dist/)" ]; then
+            git add data/ dist/
+            git commit -m "chore(data): automatische nieuwsupdate $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "Geen nieuwe berichten gevonden."
+          fi

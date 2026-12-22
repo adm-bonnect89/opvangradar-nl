@@ -205,11 +205,11 @@ describe('Unified Article & Task Data Contracts', () => {
     const articlesById = new Map(articles.map((a) => [a.id, a]));
 
     assert.ok(Array.isArray(tasks));
-    assert.equal(tasks.length, 7);
-    assert.deepEqual(
-      tasks.map((t) => t.id),
-      ['a', 'b', 'c', 'd', 'e', 'f', 'g']
-    );
+    assert.ok(tasks.length >= 7);
+    const taskIds = new Set(tasks.map((t) => t.id));
+    for (const id of ['a', 'b', 'c', 'd', 'e', 'f', 'g']) {
+      assert.ok(taskIds.has(id), `Missing baseline task ${id}`);
+    }
 
     for (const task of tasks) {
       const result = validateTask(task);
@@ -384,7 +384,7 @@ describe('StaticJsonRepository', () => {
     const tasks = await repo.getDefaultTasks();
 
     assert.ok(articles.length >= 7);
-    assert.equal(tasks.length, 7);
+    assert.ok(tasks.length >= 7);
     assert.equal(articles[0].id, 'toeslag');
   });
 

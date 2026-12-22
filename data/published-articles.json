@@ -680,5 +680,83 @@
     "sourceUrl": "https://www.kennisnetwerkgastouderopvang.nl/week-tegen-kindermishandeling-wat-doe-jij-als-je-je-zorgen-maakt-om-een-kind/",
     "sourceCheckedAt": "2026-12-22",
     "editorialStatus": "published"
+  },
+  {
+    "id": "fnv-cao-2027-2028",
+    "sourceId": "fnv_kinderopvang:cao-2027-2028",
+    "title": "Onderhandelingsresultaat nieuwe cao Kinderopvang 2027–2028 bereikt",
+    "publishedAt": "2026-12-18",
+    "effectiveDate": "2027-01-01",
+    "effectiveLabel": "Looptijd 2027–2028",
+    "legalStatus": "Branchenieuws",
+    "legalStatusCode": "sector_news",
+    "category": "Medewerkers",
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
+    "isMajorChange": true,
+    "readingTimeMinutes": 1,
+    "whatChanged": "FNV en werkgevers hebben een onderhandelingsresultaat bereikt voor de nieuwe cao Kinderopvang 2027–2028.",
+    "summary": "In de nieuwe cao staan afspraken over loon, waardering voor medewerkers en goed werkgeverschap voor de jaren 2027 en 2028. Leden mogen hier nog over stemmen.",
+    "action": "Lees het onderhandelingsresultaat op fnv.nl en bespreek met collega’s wat er in 2027–2028 verandert.",
+    "sourceName": "FNV Kinderopvang",
+    "sourceDomain": "fnv.nl",
+    "sourceUrl": "https://www.fnv.nl/cao-kinderopvang",
+    "sourceCheckedAt": "2026-12-22",
+    "editorialStatus": "published"
+  },
+  {
+    "id": "boink-kosten-toeslag",
+    "sourceId": "boink:kosten-en-kinderopvangtoeslag",
+    "title": "BOinK: kosten van kinderopvang, toeslag en adviesrecht oudercommissie",
+    "publishedAt": null,
+    "effectiveDate": null,
+    "effectiveLabel": "Doorlopend",
+    "legalStatus": "Branchenieuws",
+    "legalStatusCode": "sector_news",
+    "category": "Ouders",
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
+    "isMajorChange": false,
+    "readingTimeMinutes": 1,
+    "whatChanged": "Heldere uitleg voor ouders over uurprijzen, kinderopvangtoeslag en hoe de oudercommissie mee kan praten over tarieven.",
+    "summary": "Ouders krijgen via BOinK inzicht in hoe de opvangprijs wordt opgebouwd en welke vergoedingen er zijn via Dienst Toeslagen of de gemeente. De oudercommissie heeft adviesrecht bij prijswijzigingen.",
+    "action": "Deel deze informatie met de oudercommissie of ouders bij vragen over tarieven en toeslag.",
+    "sourceName": "BOinK",
+    "sourceDomain": "boink.info",
+    "sourceUrl": "https://www.boink.info/kosten-en-kinderopvangtoeslag",
+    "sourceCheckedAt": "2026-12-22",
+    "editorialStatus": "published"
+  },
+  {
+    "id": "boink-contracten-opzeggen",
+    "sourceId": "boink:contracten-en-algemene-voorwaarden",
+    "title": "BOinK: waar moet je op letten bij een opvangcontract en opzeggen?",
+    "publishedAt": null,
+    "effectiveDate": null,
+    "effectiveLabel": "Doorlopend",
+    "legalStatus": "Branchenieuws",
+    "legalStatusCode": "sector_news",
+    "category": "Ouders",
+    "targets": [
+      "BSO",
+      "KDV",
+      "Gastouders"
+    ],
+    "isMajorChange": false,
+    "readingTimeMinutes": 1,
+    "whatChanged": "Overzicht voor ouders van verplichte afspraken in een plaatsingsovereenkomst, algemene voorwaarden en opzegtermijn.",
+    "summary": "Voor BSO, KDV en gastouders hoort altijd een duidelijk contract. BOinK legt uit welke regels gelden voor prijzen, opzeggen en voorwaarden voordat de opvang start.",
+    "action": "Controleer of jullie plaatsingsovereenkomst en opzegtermijn helder op de website en in de oudermap staan.",
+    "sourceName": "BOinK",
+    "sourceDomain": "boink.info",
+    "sourceUrl": "https://www.boink.info/paginas/openbaar/themapaginas/contracten-en-algemene-voorwaarden/contracten-en-algemene-voorwaarden",
+    "sourceCheckedAt": "2026-12-22",
+    "editorialStatus": "published"
   }
 ]

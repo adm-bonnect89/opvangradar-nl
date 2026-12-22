@@ -34,7 +34,7 @@ def _t1_01_news_dashboard_clarity(ctx: RunContext) -> None:
 
     body_text = page.locator("body").inner_text()
     assert "OpvangRadar NL" in body_text, "Brand name 'OpvangRadar NL' missing"
-    assert "Op de hoogte. Goed voorbereid." in body_text, "Slogan missing"
+    assert "Op de hoogte en goed voorbereid!" in body_text, "Slogan missing"
 
     h1 = page.locator("h1")
     expect(h1).to_have_count(1)

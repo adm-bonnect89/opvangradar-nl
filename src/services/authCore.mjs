@@ -8,6 +8,8 @@
  */
 
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 
 export const VALID_ROLES = Object.freeze(['admin', 'user']);
 
@@ -196,6 +198,112 @@ export function createInMemoryUserStore(initialUsers = []) {
       };
       users.set(normalizedEmail, user);
       return sanitizePublicUser(user);
+    },
+    async updatePassword(email, newPasswordHash) {
+      const normalizedEmail = String(email || '').trim().toLowerCase();
+      const user = users.get(normalizedEmail);
+      if (!user) return false;
+      user.passwordHash = newPasswordHash;
+      return true;
+    },
+    async deleteUser(id) {
+      for (const [key, user] of users.entries()) {
+        if (user.id === id) {
+          users.delete(key);
+          return true;
+        }
+      }
+      return false;
+    },
+  };
+}
+
+/**
+ * File-backed persistent user store for local development (`npm run serve:api`).
+ *
+ * @param {string} filePath
+ * @param {Array<{ id: string, name: string, email: string, role: 'admin' | 'user', passwordHash: string, createdAt?: string }>} [seedUsers]
+ */
+export function createFileUserStore(filePath, seedUsers = []) {
+  let initial = [...seedUsers];
+  try {
+    if (existsSync(filePath)) {
+      const parsed = JSON.parse(readFileSync(filePath, 'utf8'));
+      if (Array.isArray(parsed)) {
+        const byEmail = new Map(parsed.map((u) => [String(u.email || '').toLowerCase(), u]));
+        for (const seed of seedUsers) {
+          const key = String(seed.email || '').toLowerCase();
+          if (!byEmail.has(key)) {
+            byEmail.set(key, seed);
+          }
+        }
+        initial = [...byEmail.values()];
+      }
+    }
+  } catch {
+    // Fall back to seedUsers on unreadable file
+  }
+
+  const rawUsers = new Map(initial.map((u) => [String(u.email || '').trim().toLowerCase(), { ...u }]));
+
+  const persist = () => {
+    mkdirSync(dirname(filePath), { recursive: true });
+    writeFileSync(filePath, `${JSON.stringify([...rawUsers.values()], null, 2)}\n`, { mode: 0o600 });
+  };
+  persist();
+
+  return {
+    async findByEmail(email) {
+      if (typeof email !== 'string') return null;
+      return rawUsers.get(email.trim().toLowerCase()) || null;
+    },
+    async listUsers() {
+      return [...rawUsers.values()].map(sanitizePublicUser);
+    },
+    async createUser({ name, email, role, passwordHash }) {
+      const normalizedEmail = String(email || '').trim().toLowerCase();
+      if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+        throw new Error('Ongeldig e-mailadres.');
+      }
+      if (rawUsers.has(normalizedEmail)) {
+        throw new Error('Er bestaat al een account met dit e-mailadres.');
+      }
+      if (!VALID_ROLES.includes(role)) {
+        throw new Error('Ongeldige rol (kies admin of user).');
+      }
+      const cleanName = String(name || '').trim();
+      if (cleanName.length < 2) {
+        throw new Error('Naam moet minimaal 2 tekens bevatten.');
+      }
+      const user = {
+        id: `usr_${randomBytes(6).toString('hex')}`,
+        name: cleanName,
+        email: normalizedEmail,
+        role,
+        passwordHash,
+        createdAt: new Date().toISOString(),
+      };
+      rawUsers.set(normalizedEmail, user);
+      persist();
+      return sanitizePublicUser(user);
+    },
+    async updatePassword(email, newPasswordHash) {
+      const normalizedEmail = String(email || '').trim().toLowerCase();
+      const user = rawUsers.get(normalizedEmail);
+      if (!user) return false;
+      user.passwordHash = newPasswordHash;
+      persist();
+      return true;
+    },
+    async deleteUser(id) {
+      for (const [key, user] of rawUsers.entries()) {
+        if (user.id === id) {
+          rawUsers.delete(key);
+          persist();
+          return true;
+        }
+      }
+      return false;
     },
   };
 }

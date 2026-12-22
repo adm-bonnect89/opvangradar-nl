@@ -21,6 +21,7 @@ import {
   verifyPassword,
   verifySessionToken,
 } from '../../src/services/authCore.mjs';
+import { createSupabaseUserStore } from '../../src/services/supabaseUserStore.mjs';
 
 const SECURITY_HEADERS = Object.freeze({
   'Content-Type': 'application/json; charset=utf-8',
@@ -32,6 +33,14 @@ let sharedDefaultStore = null;
 
 function getDefaultUserStore() {
   if (sharedDefaultStore) return sharedDefaultStore;
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (supabaseUrl && serviceRoleKey) {
+    sharedDefaultStore = createSupabaseUserStore({ supabaseUrl, serviceRoleKey });
+    return sharedDefaultStore;
+  }
+
   const initialUsers = [];
   const adminEmail = process.env.ADMIN_EMAIL;
   const adminHash = process.env.ADMIN_PASSWORD_HASH;
@@ -192,6 +201,88 @@ export async function handleAuthRequest(reqInfo = {}, deps = {}) {
           body: { error: err instanceof Error ? err.message : 'Account aanmaken mislukt.' },
         };
       }
+    }
+
+    if (postAction === 'change_password') {
+      const token = getBearerToken(reqInfo.headers);
+      const session = verifySessionToken(token, secret, { nowMs: deps.nowMs });
+      if (!session) {
+        return {
+          status: 401,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: 'Niet ingelogd of sessie verlopen.' },
+        };
+      }
+      const user = await userStore.findByEmail(session.email);
+      if (!user || !verifyPassword(String(payload.currentPassword || ''), user.passwordHash)) {
+        return {
+          status: 401,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: 'Huidig wachtwoord klopt niet.' },
+        };
+      }
+      try {
+        const newHash = hashPassword(String(payload.newPassword || ''));
+        await userStore.updatePassword(user.email, newHash);
+        return {
+          status: 200,
+          headers: { ...SECURITY_HEADERS },
+          body: { ok: true },
+        };
+      } catch (err) {
+        return {
+          status: 400,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: err instanceof Error ? err.message : 'Wachtwoord wijzigen mislukt.' },
+        };
+      }
+    }
+
+    if (postAction === 'delete_user') {
+      const token = getBearerToken(reqInfo.headers);
+      const session = verifySessionToken(token, secret, { nowMs: deps.nowMs });
+      if (!session) {
+        return {
+          status: 401,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: 'Log eerst in als beheerder.' },
+        };
+      }
+      if (session.role !== 'admin') {
+        return {
+          status: 403,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: 'Alleen een beheerder mag accounts verwijderen.' },
+        };
+      }
+      const targetId = String(payload.id || '').trim();
+      if (!targetId) {
+        return {
+          status: 400,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: 'Account-ID ontbreekt.' },
+        };
+      }
+      if (targetId === session.sub) {
+        return {
+          status: 400,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: 'Je kunt je eigen actieve beheerdersaccount niet verwijderen.' },
+        };
+      }
+      const deleted = await userStore.deleteUser(targetId);
+      if (!deleted) {
+        return {
+          status: 404,
+          headers: { ...SECURITY_HEADERS },
+          body: { error: 'Account niet gevonden.' },
+        };
+      }
+      return {
+        status: 200,
+        headers: { ...SECURITY_HEADERS },
+        body: { ok: true },
+      };
     }
 
     return {

@@ -264,6 +264,65 @@ export function openAccountModal(options = {}) {
       ])
     );
 
+    const curPassInput = el('input', {
+      type: 'password',
+      className: 'auth-input',
+      placeholder: 'Huidig wachtwoord',
+      required: 'true',
+      autocomplete: 'current-password',
+    });
+    const nextPassInput = el('input', {
+      type: 'password',
+      className: 'auth-input',
+      placeholder: 'Nieuw wachtwoord (min. 8 tekens)',
+      required: 'true',
+      autocomplete: 'new-password',
+    });
+    const pwBtn = el('button', { type: 'submit', className: 'btn-secondary' }, ['Wachtwoord opslaan']);
+    const pwForm = el('form', { className: 'auth-form' }, [
+      el('h3', {}, ['Wachtwoord wijzigen']),
+      el('label', { className: 'auth-field' }, [el('span', {}, ['Huidig wachtwoord']), curPassInput]),
+      el('label', { className: 'auth-field' }, [el('span', {}, ['Nieuw wachtwoord']), nextPassInput]),
+      el('div', { className: 'auth-actions' }, [pwBtn]),
+    ]);
+    pwForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = readToken();
+      if (!token) return;
+      pwBtn.disabled = true;
+      try {
+        const res = await fetchImpl('./.netlify/functions/auth', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            action: 'change_password',
+            currentPassword: curPassInput.value,
+            newPassword: nextPassInput.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          statusTone = 'error';
+          statusMessage = data.error || 'Wachtwoord wijzigen mislukt.';
+          renderBody();
+          return;
+        }
+        statusTone = 'ok';
+        statusMessage = 'Wachtwoord succesvol gewijzigd.';
+        renderBody();
+      } catch {
+        statusTone = 'error';
+        statusMessage = 'Fout bij verbinden met de backend.';
+        renderBody();
+      } finally {
+        pwBtn.disabled = false;
+      }
+    });
+    bodyContainer.appendChild(pwForm);
+
     if (currentUser.role === 'admin') {
       const nameInput = el('input', { type: 'text', className: 'auth-input', placeholder: 'Volledige naam', required: 'true' });
       const newEmailInput = el('input', { type: 'email', className: 'auth-input', placeholder: 'collega@organisatie.nl', required: 'true' });
@@ -337,9 +396,34 @@ export function openAccountModal(options = {}) {
             el(
               'ul',
               { className: 'auth-user-list' },
-              usersList.map((u) =>
-                el('li', {}, [`${u.name} — ${u.email} (${u.role === 'admin' ? 'Beheerder' : 'Gebruiker'})`])
-              )
+              usersList.map((u) => {
+                const rowChildren = [
+                  el('span', {}, [`${u.name} — ${u.email} (${u.role === 'admin' ? 'Beheerder' : 'Gebruiker'}) `]),
+                ];
+                if (u.id !== currentUser.id) {
+                  const delBtn = el('button', { type: 'button', className: 'btn-danger-subtle' }, ['Verwijder']);
+                  delBtn.addEventListener('click', async () => {
+                    const token = readToken();
+                    if (!token) return;
+                    const res = await fetchImpl('./.netlify/functions/auth', {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`,
+                      },
+                      body: JSON.stringify({ action: 'delete_user', id: u.id }),
+                    });
+                    if (res.ok) {
+                      statusTone = 'ok';
+                      statusMessage = `Account ${u.email} verwijderd.`;
+                      await loadUsersIfAdmin();
+                      renderBody();
+                    }
+                  });
+                  rowChildren.push(delBtn);
+                }
+                return el('li', {}, rowChildren);
+              })
             ),
           ])
         );

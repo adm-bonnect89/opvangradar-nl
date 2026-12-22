@@ -17,7 +17,7 @@ import { randomBytes } from 'node:crypto';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { createInMemoryUserStore, hashPassword } from '../src/services/authCore.mjs';
+import { createFileUserStore, hashPassword } from '../src/services/authCore.mjs';
 import { handleAuthRequest } from '../netlify/functions/auth.mjs';
 import { getSourceHealthResult } from '../netlify/functions/source-health.mjs';
 
@@ -46,7 +46,7 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'beheerder@opvangradar.local';
 const DEV_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || randomBytes(9).toString('base64url');
 const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || hashPassword(DEV_ADMIN_PASSWORD);
 
-const userStore = createInMemoryUserStore([
+const userStore = createFileUserStore(resolve(ROOT_DIR, '.auth-users.local.json'), [
   {
     id: 'usr_admin_local',
     name: process.env.ADMIN_NAME || 'Beheerder',

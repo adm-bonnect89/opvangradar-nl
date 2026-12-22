@@ -343,3 +343,25 @@ create policy "Service role manages action templates"
   to service_role
   using (true)
   with check (true);
+
+-- ----------------------------------------------------------------------------
+-- 6. app_users: Admin-managed accounts for OpvangRadar NL backend
+-- ----------------------------------------------------------------------------
+create table if not exists public.app_users (
+  id text primary key,
+  name text not null,
+  email text not null unique,
+  role text not null check (role in ('admin', 'user')),
+  password_hash text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.app_users enable row level security;
+
+drop policy if exists "Service role manages app_users" on public.app_users;
+create policy "Service role manages app_users"
+  on public.app_users
+  for all
+  to service_role
+  using (true)
+  with check (true);

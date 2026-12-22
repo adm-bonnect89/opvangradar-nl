@@ -129,13 +129,13 @@
 
 /* Page Grid (Top-level <main> + <aside> landmarks) */
 .page-shell {
-  padding-top: 28px;
+  padding-top: 18px;
   padding-bottom: 36px;
 }
 
 .page-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-columns: minmax(0, 1fr) 310px;
   gap: 24px;
   align-items: start;
 }
@@ -148,20 +148,21 @@
 
 /* Hero */
 .hero {
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .hero-intro {
-  margin-top: 10px;
+  margin-top: 6px;
+  font-size: 0.92rem;
   color: var(--ink-muted);
   max-width: 66ch;
 }
@@ -172,7 +173,7 @@
 }
 
 .banner-region {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .alert-banner {
@@ -207,36 +208,38 @@
   font-size: 0.875rem;
 }
 
-/* Metrics */
+/* Metrics (compact summary strip so news articles stay in the foreground) */
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 22px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .metric {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 14px 16px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
   box-shadow: var(--shadow-card);
   min-width: 0;
 }
 
 .metric-value {
-  display: block;
-  font-size: 1.55rem;
+  font-size: 1.3rem;
   font-weight: 750;
-  line-height: 1.15;
-  color: var(--ink-primary);
+  line-height: 1.1;
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .metric-label {
-  display: block;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
-  margin-top: 3px;
+  line-height: 1.25;
 }
 
 /* Panels & Cards */
@@ -252,16 +255,16 @@
 
 .card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 20px;
-  margin-bottom: 14px;
-  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(20, 61, 57, 0.08);
   min-width: 0;
 }
 
 .card-major {
-  border-left: 4px solid var(--accent);
+  border-left: 5px solid var(--accent);
 }
 
 /* Filter Bar & Controls */

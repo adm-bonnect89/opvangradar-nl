@@ -12,6 +12,7 @@
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,19 +23,36 @@ import { getSourceHealthResult } from '../netlify/functions/source-health.mjs';
 
 const ROOT_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const DIST_DIR = resolve(ROOT_DIR, 'dist');
-const PORT = Number(process.env.PORT || 8080);
 
+try {
+  const envRaw = readFileSync(resolve(ROOT_DIR, '.env.local'), 'utf8');
+  for (const line of envRaw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eq = trimmed.indexOf('=');
+    if (eq > 0) {
+      const k = trimmed.slice(0, eq).trim();
+      const v = trimmed.slice(eq + 1).trim();
+      if (!(k in process.env)) process.env[k] = v;
+    }
+  }
+} catch {
+  // .env.local is optional
+}
+
+const PORT = Number(process.env.PORT || 8080);
 const AUTH_SECRET = process.env.AUTH_SECRET || randomBytes(32).toString('hex');
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'beheerder@opvangradar.local';
 const DEV_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || randomBytes(9).toString('base64url');
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || hashPassword(DEV_ADMIN_PASSWORD);
 
 const userStore = createInMemoryUserStore([
   {
     id: 'usr_admin_local',
-    name: 'Beheerder',
+    name: process.env.ADMIN_NAME || 'Beheerder',
     email: ADMIN_EMAIL,
     role: 'admin',
-    passwordHash: hashPassword(DEV_ADMIN_PASSWORD),
+    passwordHash: ADMIN_PASSWORD_HASH,
     createdAt: new Date().toISOString(),
   },
 ]);
@@ -114,7 +132,7 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`OpvangRadar NL dev-server actief op http://127.0.0.1:${PORT}`);
   console.log(`Lokaal beheerdersaccount: ${ADMIN_EMAIL}`);
-  if (!process.env.ADMIN_PASSWORD) {
+  if (!process.env.ADMIN_PASSWORD && !process.env.ADMIN_PASSWORD_HASH) {
     console.log(`Eenmalig lokaal beheerderswachtwoord: ${DEV_ADMIN_PASSWORD}`);
   }
 });
